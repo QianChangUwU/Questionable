@@ -17,6 +17,9 @@ internal sealed class AeAssistModule
 ) : ICombatModule
 {
     private bool _active;
+    private bool _paused;
+
+    public string Name => "AE Assist";
 
     public bool CanHandleFight(CombatController.CombatData combatData)
     {
@@ -42,6 +45,7 @@ internal sealed class AeAssistModule
         chatFunctions.ExecuteCommand("/aeTargetSelector mode6");
         chatFunctions.ExecuteCommand("/aeTargetSelector NoTargetOnly off");
         _active = true;
+        _paused = false;
         return true;
     }
 
@@ -54,6 +58,30 @@ internal sealed class AeAssistModule
         chatFunctions.ExecuteCommand("/aeTargetSelector off");
         chatFunctions.ExecuteCommand("/aepull off");
         _active = false;
+        return true;
+    }
+
+    public bool Pause()
+    {
+        if (!_active || _paused)
+            return true;
+
+        chatFunctions.ExecuteCommand("/aeTargetSelector off");
+        chatFunctions.ExecuteCommand("/aepull off");
+        _paused = true;
+        return true;
+    }
+
+    public bool Resume()
+    {
+        if (!_active || !_paused)
+            return true;
+
+        chatFunctions.ExecuteCommand("/aepull on");
+        chatFunctions.ExecuteCommand("/aeTargetSelector on");
+        chatFunctions.ExecuteCommand("/aeTargetSelector mode6");
+        chatFunctions.ExecuteCommand("/aeTargetSelector NoTargetOnly off");
+        _paused = false;
         return true;
     }
 

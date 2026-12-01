@@ -1,7 +1,6 @@
 // Authored with LLM assistance, changes must be reviewed and owned by a human.
 // Initial version reviewed and owned by @QianChangUwU
 using Dalamud.Plugin.Ipc;
-using static Questionable.External.IPCUtils;
 
 namespace Questionable.External;
 
@@ -91,7 +90,7 @@ internal sealed class DailyRoutinesIpc : IDisposable
 
     private void OnUpdate(IFramework framework)
     {
-        if (!IPCSubscriber.IsInstalled(PluginName))
+        if (!Ipc.IsPluginLoaded(PluginName))
             return;
 
         if (!EzThrottler.Throttle("DailyRoutinesIpc.Check", 1000))
@@ -152,7 +151,7 @@ internal sealed class DailyRoutinesIpc : IDisposable
 
     private void RestoreModules()
     {
-        if (!IPCSubscriber.IsInstalled(PluginName))
+        if (!Ipc.IsPluginLoaded(PluginName))
             return;
 
         foreach (string module in _conflictModulesDisabledByUs.Keys)

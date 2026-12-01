@@ -5,7 +5,6 @@ on:
     branches: [ new-main ]
     paths:
       - 'QuestPaths/**'
-      - 'GatheringPaths/**'
   workflow_dispatch:
 
 concurrency:
@@ -79,7 +78,7 @@ jobs:
           }
           EOF
 
-          zip -r -q -X out/paths.zip QuestPaths/?.x* GatheringPaths/?.x*
+          zip -r -q -X out/paths.zip QuestPaths/?.x*
           zip -q -X -j out/paths.zip manifest.json
 
           SHA=$(sha256sum out/paths.zip | cut -d' ' -f1)
@@ -229,7 +228,7 @@ jobs:
           tag_name: paths-${{ steps.channel.outputs.channel }}
           name: "Path data (${{ steps.channel.outputs.channel }})"
           body: |
-            Rolling quest/gathering path data bundle for the **${{ steps.channel.outputs.channel }}** channel.
+            Rolling quest path data bundle for the **${{ steps.channel.outputs.channel }}** channel.
 
             - Data version: `${{ steps.meta.outputs.data_version }}`
             - Minimum plugin data format: `${{ steps.meta.outputs.min_format }}`

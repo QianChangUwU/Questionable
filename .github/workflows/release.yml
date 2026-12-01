@@ -5,7 +5,6 @@ on:
     branches: [ new-main ]
     paths-ignore:
       - 'QuestPaths/**'
-      - 'GatheringPaths/**'
   workflow_dispatch:
     inputs:
       force_release:
@@ -136,8 +135,6 @@ jobs:
           -f net10.0-windows \
           -p:DalamudLibPath=$DALAMUD_HOME \
           --source $PWD/.nuget
-        env:
-          SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
 
       - name: Prepare artifacts
         run: |
