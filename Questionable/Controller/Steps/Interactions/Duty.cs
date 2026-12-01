@@ -189,7 +189,8 @@ internal static class Duty
             short currentItemLevel = GetItemLevel(gearStatsCalculator) ?? throw new TaskException("Equipped items unavailable");
             if (cfcData.RequiredItemLevel > currentItemLevel)
                 throw new NeedsPlayerException(
-                    string.Create(CultureInfo.InvariantCulture, $"Could not use AutoDuty to queue for {cfcData.Name}, required item level: {cfcData.RequiredItemLevel}, current item level: {currentItemLevel}."));
+                    _LF("Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.",
+                        cfcData.Name, cfcData.RequiredItemLevel, currentItemLevel));
             if (dutyMode == Mode.Regular &&
                 (!Task.AllowUnsync || !configuration.Duties.RunUnsynced))
                 dutyMode = Mode.Support;

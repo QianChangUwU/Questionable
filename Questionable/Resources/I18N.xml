@@ -14992,4 +14992,28 @@ Right click: Copy without .json</Value>
     <Value lang="en">When starting a solo duty or if Autoduty has finished qst-orchestrated duty automation, restore Bossmod's setting 'Prevent Movement While Casting' to default</Value>
     <Value lang="zh-cn">开始单人副本时，或 AutoDuty 完成 QST 编排的副本自动化后，将 BossMod 的「移动中禁止吟唱」设置恢复为默认</Value>
   </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Common/SendNotification.cs -->
+    <Key>Manual interaction required</Key>
+    <Value lang="en">Manual interaction required</Value>
+    <Value lang="zh-cn">需要手动操作</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
+    <Key>Quest abandoned</Key>
+    <Value lang="en">Quest abandoned</Value>
+    <Value lang="zh-cn">已放弃任务</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Shared/AbandonQuest.cs -->
+    <Key>Quest abandoned: {0}</Key>
+    <Value lang="en">Quest abandoned: {0}</Value>
+    <Value lang="zh-cn">已放弃任务：{0}</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
+    <Key>Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.</Key>
+    <Value lang="en">Could not use AutoDuty to queue for {0}, required item level: {1}, current item level: {2}.</Value>
+    <Value lang="zh-cn">无法通过 AutoDuty 排本 {0}：需要品级 {1}，当前品级 {2}。</Value>
+  </Entry>
 </I18N>
