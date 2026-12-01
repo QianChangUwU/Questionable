@@ -43,6 +43,7 @@ internal sealed class Configuration : IPluginConfiguration
     public PathDataConfiguration PathData { get; } = new();
     public JournalConfiguration Journal { get; } = new();
     public DailiesConfiguration Dailies { get; } = new();
+    public DailyRoutinesConfiguration DailyRoutines { get; set; } = new();
     public int Version { get; set; } = PluginConfigVersion;
     public int WigglyQuestOffIn { get; set; }
     public int BossModRebornOffIn { get; set; }
@@ -500,6 +501,12 @@ internal sealed class Configuration : IPluginConfiguration
         public HashSet<uint> WhitelistedSinglePlayerDutyCfcIds { get; set; } = [];
         public HashSet<uint> BlacklistedSinglePlayerDutyCfcIds { get; set; } = [];
         public Dictionary<string, bool> HeaderStates { get; set; } = [];
+    }
+
+    internal sealed class DailyRoutinesConfiguration
+    {
+        public HashSet<string> DisabledByUs { get; set; } = [];
+        public HashSet<string> EnabledByUs { get; set; } = [];
     }
 
     internal sealed class NotificationConfiguration
