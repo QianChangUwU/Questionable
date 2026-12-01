@@ -5943,7 +5943,7 @@
 </Value>
     <Value lang="ja-jp">グリダニア開始なら「冒険者への手引き」、他都市開始なら「砂都／海都の使者」で開放されているはずです。
 </Value>
-    <Value lang="zh-cn">若在格里达尼亚开始冒险，应已通过“冒险者入门”；其他主城则通过“沙都／海都的使者”解锁。
+    <Value lang="zh-cn">如果你从格里达尼亚开局，这会在任务「回家」中完成；如果从乌尔达哈或利姆萨·罗敏萨开局，则会分别在「海之都与森之都」或「森之都与沙之都」中完成。
 </Value>
     <Value lang="zh-tw">若在格里達尼亞開始冒險，應已透過「冒險者入門」；其他主城則透過「沙都／海都的使者」開放。
 </Value>
@@ -9254,7 +9254,7 @@ Right click: Copy without .json</Value>
   <Entry>
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
     <Key>This should have happened as part of the quest "Close to Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Key>
-    <Value lang="zh-cn">如果从格里达尼亚开始，这应当是任务「回家」的一部分；其他城市则为「乌尔达哈/利姆萨·罗敏萨的使者」的一部分。\n</Value>
+    <Value lang="zh-cn">如果你从格里达尼亚开局，这会在任务「回家」中完成；如果从乌尔达哈或利姆萨·罗敏萨开局，则会分别在「海之都与森之都」或「森之都与沙之都」中完成。\n</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSelectionWindow.cs -->
@@ -9408,13 +9408,13 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Only this character, at a summoning bell</Key>
     <Value lang="en">Only this character, at a summoning bell</Value>
-    <Value lang="zh-cn">仅此角色，在召唤铃处</Value>
+    <Value lang="zh-cn">仅此角色，在传唤铃处</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Questionable goes to the summoning bell you pick and AutoRetainer sends this character's retainers there, then switches AutoRetainer off again. No character switching. Inn and housing bells need Lifestream.</Key>
     <Value lang="en">Questionable goes to the summoning bell you pick and AutoRetainer sends this character's retainers there, then switches AutoRetainer off again. No character switching. Inn and housing bells need Lifestream.</Value>
-    <Value lang="zh-cn">Questionable 会前往你选择的召唤铃，由 AutoRetainer 在此派出该角色的雇员，然后关闭 AutoRetainer。不会切换角色。旅馆和房屋内的召唤铃需要 Lifestream。</Value>
+    <Value lang="zh-cn">Questionable 会前往你选择的传唤铃，由 AutoRetainer 在此派出该角色的雇员，然后关闭 AutoRetainer。不会切换角色。旅馆和房屋内的传唤铃需要 Lifestream。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -9438,13 +9438,13 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Summoning bell</Key>
     <Value lang="en">Summoning bell</Value>
-    <Value lang="zh-cn">召唤铃</Value>
+    <Value lang="zh-cn">传唤铃</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Nearest bell, found by MappingTheRealm</Key>
     <Value lang="en">Nearest bell, found by MappingTheRealm</Value>
-    <Value lang="zh-cn">最近的召唤铃（由 MappingTheRealm 寻找）</Value>
+    <Value lang="zh-cn">最近的传唤铃（由 MappingTheRealm 寻找）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -13960,7 +13960,7 @@ Right click: Copy without .json</Value>
     <Key>This should have happened as part of the quest "Close To Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Key>
     <Value lang="en">This should have happened as part of the quest "Close To Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Value>
     <Value lang="ja-jp">グリダニア出身の場合はクエスト「冒険者への手引き」、他の都市出身の場合は「海都と森都と/森都と砂都と」で解放されているはずです。\n</Value>
-    <Value lang="zh-cn">如果你从格里达尼亚开始，这应该是"冒险者入门"任务的一部分；如果从其他城市开始，则应该是"海之都与森之都/森之都与沙之都"任务的一部分。\n</Value>
+    <Value lang="zh-cn">如果你从格里达尼亚开局，这会在任务「回家」中完成；如果从乌尔达哈或利姆萨·罗敏萨开局，则会分别在「海之都与森之都」或「森之都与沙之都」中完成。\n</Value>
     <Value lang="zh-tw">如果你從格里達尼亞開始，這應該是"冒險者入門"任務的一部分；如果從其他城市開始，則應該是"海之都與森之都/森之都與沙之都"任務的一部分。\n</Value>
     <!--<Value lang="ko">그리다니아에서 시작하는 경우 이 작업은 퀘스트 "집과 가까이"의 일부로 발생했어야 하며, 다른 도시의 경우 "울다한/로민산 사절"의 일부로 발생했어야 합니다.\n</Value>-->
   </Entry>
