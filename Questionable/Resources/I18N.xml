@@ -709,6 +709,7 @@
     <!-- Found in: ../Questionable/Windows/Common/DragOrder.cs -->
     <Key>Drag to change the order</Key>
     <Value lang="en">Drag to change the order</Value>
+    <Value lang="zh-cn">拖动调整顺序</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -950,11 +951,13 @@
     <!-- Found in: ../Questionable/Windows/Common/LWindow.cs -->
     <Key>Who makes Questionable</Key>
     <Value lang="en">Who makes Questionable</Value>
+    <Value lang="zh-cn">Questionable 的作者</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/LWindow.cs -->
     <Key>Questionable is written by:</Key>
     <Value lang="en">Questionable is written by:</Value>
+    <Value lang="zh-cn">Questionable 由以下人员编写：</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
@@ -1475,11 +1478,13 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Mount for travel</Key>
     <Value lang="en">Mount for travel</Value>
+    <Value lang="zh-cn">赶路坐骑</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>MappingTheRealm's setting</Key>
     <Value lang="en">MappingTheRealm's setting</Value>
+    <Value lang="zh-cn">跟随 MappingTheRealm 设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -1491,6 +1496,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm.</Key>
     <Value lang="en">The mount MappingTheRealm calls on Questionable's trips. 'MappingTheRealm's setting' uses the mount chosen in MappingTheRealm.</Value>
+    <Value lang="zh-cn">Questionable 赶路时由 MappingTheRealm 召唤的坐骑。选择「跟随 MappingTheRealm 设置」时使用 MappingTheRealm 中选择的坐骑。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -1720,6 +1726,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Install all required plugins</Key>
     <Value lang="en">Install all required plugins</Value>
+    <Value lang="zh-cn">安装全部必需插件</Value>
     <Value lang="ja-jp">必要なプラグインをすべてインストール</Value>
     <Value lang="zh-tw">安裝所有必要外掛</Value>
   </Entry>
@@ -1727,6 +1734,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Adds missing repositories and installs required plugins.</Key>
     <Value lang="en">Adds missing repositories and installs required plugins.</Value>
+    <Value lang="zh-cn">添加缺失的插件仓库并安装必需插件。</Value>
     <Value lang="ja-jp">不足しているリポジトリを追加し、必要なプラグインをインストールします。</Value>
     <Value lang="zh-tw">新增缺少的倉庫並安裝必要外掛。</Value>
   </Entry>
@@ -1766,6 +1774,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>{0} is already installed.</Key>
     <Value lang="en">{0} is already installed.</Value>
+    <Value lang="zh-cn">{0} 已安装。</Value>
     <Value lang="ja-jp">{0} はすでにインストールされています。</Value>
     <Value lang="zh-tw">{0} 已安裝。</Value>
   </Entry>
@@ -1773,6 +1782,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Removed leftover {0} files and installed the plugin.</Key>
     <Value lang="en">Removed leftover {0} files and installed the plugin.</Value>
+    <Value lang="zh-cn">已清理 {0} 的残留文件并安装插件。</Value>
     <Value lang="ja-jp">{0} の残存ファイルを削除し、プラグインをインストールしました。</Value>
     <Value lang="zh-tw">已移除殘留的 {0} 檔案並安裝外掛。</Value>
   </Entry>
@@ -1780,6 +1790,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Could not install {0}: leftover files at '{1}' are in use. Close the game or delete that folder, then try again.</Key>
     <Value lang="en">Could not install {0}: leftover files at '{1}' are in use. Close the game or delete that folder, then try again.</Value>
+    <Value lang="zh-cn">无法安装 {0}：'{1}' 处的残留文件正在使用中。请关闭游戏或删除该文件夹后重试。</Value>
     <Value lang="ja-jp">{0} をインストールできません: '{1}' の残存ファイルが使用中です。ゲームを終了するかそのフォルダを削除してから再試行してください。</Value>
     <Value lang="zh-tw">無法安裝 {0}：位於 '{1}' 的殘留檔案正在使用中。請關閉遊戲或刪除該資料夾後再試一次。</Value>
   </Entry>
@@ -1787,6 +1798,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Enabled recommended options on {0}.</Key>
     <Value lang="en">Enabled recommended options on {0}.</Value>
+    <Value lang="zh-cn">已为 {0} 启用推荐选项。</Value>
     <Value lang="ja-jp">{0} の推奨オプションを有効にしました。</Value>
     <Value lang="zh-tw">已在 {0} 上啟用建議選項。</Value>
   </Entry>
@@ -1794,6 +1806,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Could not enable recommended options on {0}. Open the plugin's settings to enable them.</Key>
     <Value lang="en">Could not enable recommended options on {0}. Open the plugin's settings to enable them.</Value>
+    <Value lang="zh-cn">无法为 {0} 启用推荐选项。请打开该插件的设置手动启用。</Value>
     <Value lang="ja-jp">{0} の推奨オプションを有効にできませんでした。プラグイン設定を開いて手動で有効にしてください。</Value>
     <Value lang="zh-tw">無法在 {0} 上啟用建議選項。請開啟外掛設定後手動啟用。</Value>
   </Entry>
@@ -1801,6 +1814,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Enable recommended options</Key>
     <Value lang="en">Enable recommended options</Value>
+    <Value lang="zh-cn">启用推荐选项</Value>
     <Value lang="ja-jp">推奨オプションを有効にする</Value>
     <Value lang="zh-tw">啟用建議選項</Value>
   </Entry>
@@ -1808,6 +1822,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Enabling...</Key>
     <Value lang="en">Enabling...</Value>
+    <Value lang="zh-cn">正在启用……</Value>
     <Value lang="ja-jp">有効化中...</Value>
     <Value lang="zh-tw">啟用中...</Value>
   </Entry>
@@ -1815,6 +1830,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Enable the recommended options for {0}.</Key>
     <Value lang="en">Enable the recommended options for {0}.</Value>
+    <Value lang="zh-cn">为 {0} 启用推荐选项。</Value>
     <Value lang="ja-jp">{0} の推奨オプションを有効にします。</Value>
     <Value lang="zh-tw">啟用 {0} 的建議選項。</Value>
   </Entry>
@@ -4487,6 +4503,7 @@
     <!-- Found in: ../Questionable/Controller/CharacterRun.cs -->
     <Key>Lifestream is needed to switch characters.</Key>
     <Value lang="en">Lifestream is needed to switch characters.</Value>
+    <Value lang="zh-cn">切换角色需要 Lifestream。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CharacterRun.cs -->
@@ -4532,26 +4549,31 @@
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>Couldn't get back to {0} after AutoRetainer's pass.</Key>
     <Value lang="en">Couldn't get back to {0} after AutoRetainer's pass.</Value>
+    <Value lang="zh-cn">AutoRetainer 完成一轮后无法回到 {0}。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>AutoRetainer's pass took over 2 hours; stopped it.</Key>
     <Value lang="en">AutoRetainer's pass took over 2 hours; stopped it.</Value>
+    <Value lang="zh-cn">AutoRetainer 的一轮运行超过 2 小时，已停止。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Key>
     <Value lang="en">AutoRetainer is doing one multi-mode pass; questing carries on afterwards.</Value>
+    <Value lang="zh-cn">AutoRetainer 正在执行一轮多角色运行，完成后继续做任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>Not going back to {0} after AutoRetainer's pass.</Key>
     <Value lang="en">Not going back to {0} after AutoRetainer's pass.</Value>
+    <Value lang="zh-cn">AutoRetainer 完成一轮后不返回 {0}。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/RetainerPass.cs -->
     <Key>AutoRetainer multi-mode pass, then back to {0}</Key>
     <Value lang="en">AutoRetainer multi-mode pass, then back to {0}</Value>
+    <Value lang="zh-cn">AutoRetainer 多角色运行，然后返回 {0}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
@@ -4886,6 +4908,7 @@
     <!-- Found in: ../Questionable/Controller/DailiesController.cs -->
     <Key>{0} has a step Questionable can't do on its own; complete it manually.</Key>
     <Value lang="en">{0} has a step Questionable can't do on its own; complete it manually.</Value>
+    <Value lang="zh-cn">{0} 有一步无法由 Questionable 自动完成，请手动完成。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/GameUi/YesNoChoiceHandler.cs -->
@@ -5313,11 +5336,13 @@
     <!-- Found in: ../Questionable/Controller/Steps/Common/NoviceHall.cs -->
     <Key>Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; it won't be tried again this session.</Key>
     <Value lang="en">Couldn't finish the Hall of the Novice exercises: {0}. Carrying on; it won't be tried again this session.</Value>
+    <Value lang="zh-cn">无法完成初心者学堂的练习：{0}。继续执行，本次会话不再尝试。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/NoviceHall.cs -->
     <Key>The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; it won't be tried again this session.</Key>
     <Value lang="en">The Hall of the Novice exercises ended without the Neophyte's Ring. Carrying on; it won't be tried again this session.</Value>
+    <Value lang="zh-cn">初心者学堂练习结束时未获得新手戒指。继续执行，本次会话不再尝试。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
@@ -6120,6 +6145,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked</Key>
     <Value lang="en">Never fly: MappingTheRealm stays on the ground and flying steps are skipped as locked</Value>
+    <Value lang="zh-cn">从不飞行：MappingTheRealm 始终保持地面移动，需要飞行的步骤会视为未解锁而跳过</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
@@ -6197,6 +6223,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DutyConfigComponent.cs -->
     <Key>When the next story quest needs a higher level, AutoDuty runs your best Duty Support dungeon until you get there. If your item level is short, Questionable buys tomestone accessories (Knightshopper), also with tomestones earned in those runs. Only gives up after 5 runs in a row that neither raise your item level nor earn tomestones toward an accessory.</Key>
     <Value lang="en">When the next story quest needs a higher level, AutoDuty runs your best Duty Support dungeon until you get there. If your item level is short, Questionable buys tomestone accessories (Knightshopper), also with tomestones earned in those runs. Only gives up after 5 runs in a row that neither raise your item level nor earn tomestones toward an accessory.</Value>
+    <Value lang="zh-cn">下一个主线任务需要更高等级时，AutoDuty 会反复刷你等级最高的剧情辅助器副本直到达标。若品级不足，Questionable 会用这些副本获得的诗学神典石，通过 Knightshopper 购买饰品；只有连续 5 次既未提升品级也未获得可用于饰品的诗学神典石时才会放弃。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -6282,6 +6309,7 @@
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Key>
     <Value lang="en">Before a main story quest, at class level 49-59 without the Neophyte's Ring, AutoDuty runs the three new Hall of the Novice exercises. The ring gives 30% more EXP up to level 60. Needs AutoDuty with duties on.</Value>
+    <Value lang="zh-cn">在主线任务开始前，若职业等级为 49–59 且没有新手戒指，AutoDuty 会执行三项初心者学堂练习。该戒指在 60 级前提供 30% 额外经验。需要 AutoDuty 并开启副本功能。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -7412,41 +7440,49 @@
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Prevent quest completion: on</Key>
     <Value lang="en">Prevent quest completion: on</Value>
+    <Value lang="zh-cn">阻止任务完成：开</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Prevent quest completion: off</Key>
     <Value lang="en">Prevent quest completion: off</Value>
+    <Value lang="zh-cn">阻止任务完成：关</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Abandon quest before completion: on</Key>
     <Value lang="en">Abandon quest before completion: on</Value>
+    <Value lang="zh-cn">完成前放弃任务：开</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Abandon quest before completion: off</Key>
     <Value lang="en">Abandon quest before completion: off</Value>
+    <Value lang="zh-cn">完成前放弃任务：关</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Remove from Priority Quests when abandoned: on</Key>
     <Value lang="en">Remove from Priority Quests when abandoned: on</Value>
+    <Value lang="zh-cn">放弃时从优先任务中移除：开</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Remove from Priority Quests when abandoned: off</Key>
     <Value lang="en">Remove from Priority Quests when abandoned: off</Value>
+    <Value lang="zh-cn">放弃时从优先任务中移除：关</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Run commands (Stopping page): on</Key>
     <Value lang="en">Run commands (Stopping page): on</Value>
+    <Value lang="zh-cn">执行命令（停止页面）：开</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Run commands (Stopping page): off</Key>
     <Value lang="en">Run commands (Stopping page): off</Value>
+    <Value lang="zh-cn">执行命令（停止页面）：关</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/ContentProgressComponent.cs -->
@@ -8331,6 +8367,7 @@ Right click: Open in your default .json text editor</Value>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Current list ({0}):</Key>
     <Value lang="en">Current list ({0}):</Value>
+    <Value lang="zh-cn">当前列表（{0}）：</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -8400,6 +8437,7 @@ Right click: Open in your default .json text editor</Value>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Replace</Key>
     <Value lang="en">Replace</Value>
+    <Value lang="zh-cn">替换</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -8421,11 +8459,13 @@ Right click: Open in your default .json text editor</Value>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Start</Key>
     <Value lang="en">Start</Value>
+    <Value lang="zh-cn">开始</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Start questing. Quests in this list go first.</Key>
     <Value lang="en">Start questing. Quests in this list go first.</Value>
+    <Value lang="zh-cn">开始做任务，此列表中的任务优先执行。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -8443,6 +8483,7 @@ Turns back on when the plugin restarts.</Key>
     <Value lang="en">When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.
 When off, they wait until the current quest is done.
 Turns back on when the plugin restarts.</Value>
+    <Value lang="zh-cn">开启时，当前任务前往其他区域后，此处添加的任务会接替执行。职业任务和少数主线任务始终先完成。\n关闭时，这些任务会等当前任务完成。\n插件重启后恢复为开启。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -9181,6 +9222,7 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Don't log back in to this character or resume questing after AutoRetainer's pass. The pass itself keeps going.</Key>
     <Value lang="en">Don't log back in to this character or resume questing after AutoRetainer's pass. The pass itself keeps going.</Value>
+    <Value lang="zh-cn">AutoRetainer 完成一轮后不要重新登录此角色或继续做任务，该轮运行本身仍会继续。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
@@ -9202,6 +9244,7 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead.</Key>
     <Value lang="en">Boss Mod Reborn is loaded. Questionable doesn't work with it, so combat and quest battles can fail. Disable Boss Mod Reborn and use Boss Mod instead.</Value>
+    <Value lang="zh-cn">检测到 Boss Mod Reborn。Questionable 与其不兼容，战斗和任务战斗可能失败。请禁用 Boss Mod Reborn，改用 Boss Mod。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
@@ -9211,10 +9254,12 @@ Right click: Copy without .json</Value>
   <Entry>
     <!-- Found in: ../Questionable/Functions/QuestFunctions.cs -->
     <Key>This should have happened as part of the quest "Close to Home" if starting in Gridania, or "The Ul'dahn/Lominsan Envoy" for the other cities.\n</Key>
+    <Value lang="zh-cn">如果从格里达尼亚开始，这应当是任务「回家」的一部分；其他城市则为「乌尔达哈/利姆萨·罗敏萨的使者」的一部分。\n</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSelectionWindow.cs -->
     <Key>Left click: Copy as file name\nRight click: Copy without .json</Key>
+    <Value lang="zh-cn">左键：复制为文件名\n右键：复制时去掉 .json</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
@@ -9230,6 +9275,7 @@ Right click: Copy without .json</Value>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>When on, quests added here take over once the current quest heads to another zone. Class quests and a few story quests always finish first.\nWhen off, they wait until the current quest is done.\nTurns back on when the plugin restarts.</Key>
+    <Value lang="zh-cn">开启时，当前任务前往其他区域后，此处添加的任务会接替执行。职业任务和少数主线任务始终先完成。\n关闭时，这些任务会等当前任务完成。\n插件重启后恢复为开启。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/CreationUtilsComponent.cs -->
@@ -9239,6 +9285,7 @@ Right click: Copy without .json</Value>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Loaded from your own Quests folder (pluginConfigs\\Questionable\\Quests), even if Questionable has a newer version.</Key>
+    <Value lang="zh-cn">从你自己的 Quests 文件夹（pluginConfigs\\Questionable\\Quests）加载，即使 Questionable 自带更新的版本。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
@@ -9248,6 +9295,7 @@ Right click: Copy without .json</Value>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ActiveQuestComponent.cs -->
     <Key>Left click: Show information about '{0}' in Quest Map plugin.\nRight click: Show its quest graph.</Key>
+    <Value lang="zh-cn">左键：在 Quest Map 插件中显示「{0}」的信息。\n右键：显示任务关系图。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ARealmRebornComponent.cs -->
@@ -9258,589 +9306,707 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
     <Key>Required plugins are missing: {0}. Install them on the Plugins page in settings.</Key>
     <Value lang="en">Required plugins are missing: {0}. Install them on the Plugins page in settings.</Value>
+    <Value lang="zh-cn">缺少必需插件：{0}。请在设置的「插件」页面安装。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Between quests, when a delivery moogle is nearby or you're in Limsa Lominsa, Gridania or Ul'dah, walks to it and has Mogmail claim waiting Mog Station and reward mail. Never teleports just for mail. Mogmail's Auto Pop decides whether items get used. Needs Mogmail.</Key>
     <Value lang="en">Between quests, when a delivery moogle is nearby or you're in Limsa Lominsa, Gridania or Ul'dah, walks to it and has Mogmail claim waiting Mog Station and reward mail. Never teleports just for mail. Mogmail's Auto Pop decides whether items get used. Needs Mogmail.</Value>
+    <Value lang="zh-cn">任务间隙，如果附近有邮件莫古力，或你位于利姆萨·罗敏萨、格里达尼亚、乌尔达哈，Questionable 会走过去让 Mogmail 领取等待中的 Mog Station 邮件和奖励邮件。不会为此专门传送。物品是否使用由 Mogmail 的 Auto Pop 决定。需要 Mogmail。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
     <Key>Up to +{0} {1} (you have {2} of {3})</Key>
     <Value lang="en">Up to +{0} {1} (you have {2} of {3})</Value>
+    <Value lang="zh-cn">最多 +{0} {1}（你有 {2}/{3}）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/CustomDeliveryComponent.cs -->
     <Key>- {0} would be lost to the cap</Key>
     <Value lang="en">- {0} would be lost to the cap</Value>
+    <Value lang="zh-cn">- {0} 会因上限而损失</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>These deliveries give up to {0} {1}; {2} would be lost to the cap.</Key>
     <Value lang="en">These deliveries give up to {0} {1}; {2} would be lost to the cap.</Value>
+    <Value lang="zh-cn">这些交付最多提供 {0} {1}；其中 {2} 会因上限而损失。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Allied society combat job</Key>
     <Value lang="en">Allied society combat job</Value>
+    <Value lang="zh-cn">蛮族战斗职业</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Same as preferred combat job</Key>
     <Value lang="en">Same as preferred combat job</Value>
+    <Value lang="zh-cn">与首选战斗职业相同</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Battle society quests switch to this job. 'Lowest level' picks your lowest combat job that can take the quest, to level alt jobs. The next other quest switches back to your preferred combat job.</Key>
     <Value lang="en">Battle society quests switch to this job. 'Lowest level' picks your lowest combat job that can take the quest, to level alt jobs. The next other quest switches back to your preferred combat job.</Value>
+    <Value lang="zh-cn">战斗类蛮族任务会切换到该职业。「能接取任务的最低等级」会选择可以接取该任务的最低等级战斗职业，用于练小号；下一个其他任务会切回首选战斗职业。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/TextAdvanceIpc.cs -->
     <Key>TextAdvance is paused by {0}, so quests won't be accepted or turned in.</Key>
     <Value lang="en">TextAdvance is paused by {0}, so quests won't be accepted or turned in.</Value>
+    <Value lang="zh-cn">TextAdvance 被 {0} 暂停，任务将无法接取或提交。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Lowest level that can take the quest</Key>
     <Value lang="en">Lowest level that can take the quest</Value>
+    <Value lang="zh-cn">能接取任务的最低等级</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Troubleshooting zip saved: {0}. Create a new thread in #questionable-issues on https://discord.gg/punishxiv, describe the problem and attach this zip from the folder that just opened.</Key>
     <Value lang="en">Troubleshooting zip saved: {0}. Create a new thread in #questionable-issues on https://discord.gg/punishxiv, describe the problem and attach this zip from the folder that just opened.</Value>
+    <Value lang="zh-cn">排障压缩包已保存：{0}。请在 https://discord.gg/punishxiv 的 #questionable-issues 新建帖子，描述问题并附上刚打开的文件夹中的压缩包。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>AutoRetainer</Key>
     <Value lang="en">AutoRetainer</Value>
+    <Value lang="zh-cn">AutoRetainer</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Common/SummoningBell.cs -->
     <Key>Couldn't send your retainers: {0}. Carrying on; trying again later.</Key>
     <Value lang="en">Couldn't send your retainers: {0}. Carrying on; trying again later.</Value>
+    <Value lang="zh-cn">无法派出雇员：{0}。继续执行，稍后重试。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues</Key>
     <Value lang="en">Saves a zip with troubleshooting information and the recent log, to attach to a report in #questionable-issues</Value>
+    <Value lang="zh-cn">保存包含排障信息和最近日志的压缩包，用于附在 #questionable-issues 的反馈中</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Send out between quests</Key>
     <Value lang="en">Send out between quests</Value>
+    <Value lang="zh-cn">任务间隙派出</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Send out when you start questing</Key>
     <Value lang="en">Send out when you start questing</Value>
+    <Value lang="zh-cn">开始做任务时派出</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>All AutoRetainer characters (multi-mode)</Key>
     <Value lang="en">All AutoRetainer characters (multi-mode)</Value>
+    <Value lang="zh-cn">所有 AutoRetainer 角色（多角色模式）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Only this character, at a summoning bell</Key>
     <Value lang="en">Only this character, at a summoning bell</Value>
+    <Value lang="zh-cn">仅此角色，在召唤铃处</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Questionable goes to the summoning bell you pick and AutoRetainer sends this character's retainers there, then switches AutoRetainer off again. No character switching. Inn and housing bells need Lifestream.</Key>
     <Value lang="en">Questionable goes to the summoning bell you pick and AutoRetainer sends this character's retainers there, then switches AutoRetainer off again. No character switching. Inn and housing bells need Lifestream.</Value>
+    <Value lang="zh-cn">Questionable 会前往你选择的召唤铃，由 AutoRetainer 在此派出该角色的雇员，然后关闭 AutoRetainer。不会切换角色。旅馆和房屋内的召唤铃需要 Lifestream。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>AutoRetainer does one multi-mode pass over all its multi-mode characters, then Questionable logs back in to this character and keeps questing. Needs Lifestream.</Key>
     <Value lang="en">AutoRetainer does one multi-mode pass over all its multi-mode characters, then Questionable logs back in to this character and keeps questing. Needs Lifestream.</Value>
+    <Value lang="zh-cn">AutoRetainer 对所有多角色模式角色执行一轮运行，随后 Questionable 重新登录此角色继续做任务。需要 Lifestream。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Submersibles</Key>
     <Value lang="en">Submersibles</Value>
+    <Value lang="zh-cn">潜水艇</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Submersibles go through AutoRetainer's multi-mode only.</Key>
     <Value lang="en">Submersibles go through AutoRetainer's multi-mode only.</Value>
+    <Value lang="zh-cn">潜水艇仅通过 AutoRetainer 的多角色模式派出。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Summoning bell</Key>
     <Value lang="en">Summoning bell</Value>
+    <Value lang="zh-cn">召唤铃</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Nearest bell, found by MappingTheRealm</Key>
     <Value lang="en">Nearest bell, found by MappingTheRealm</Value>
+    <Value lang="zh-cn">最近的召唤铃（由 MappingTheRealm 寻找）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Private house</Key>
     <Value lang="en">Private house</Value>
+    <Value lang="zh-cn">个人房屋</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Free company house</Key>
     <Value lang="en">Free company house</Value>
+    <Value lang="zh-cn">部队房屋</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank.</Key>
     <Value lang="en">How many of this society's dailies Do dailies takes per run, highest rank first. A Realm Reborn societies offer three per rank.</Value>
+    <Value lang="zh-cn">每次「执行日常」为该蛮族做多少个日常，按最高等级优先。重生之境的蛮族每个等级提供三个。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>A Realm Reborn societies take only as many as the number next to them.</Key>
     <Value lang="en">A Realm Reborn societies take only as many as the number next to them.</Value>
+    <Value lang="zh-cn">重生之境的蛮族只按旁边填写的数量执行。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Claiming mail needs Mogmail.</Key>
     <Value lang="en">Claiming mail needs Mogmail.</Value>
+    <Value lang="zh-cn">领取邮件需要 Mogmail。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>No mail waiting.</Key>
     <Value lang="en">No mail waiting.</Value>
+    <Value lang="zh-cn">没有等待领取的邮件。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>Claiming your mail.</Key>
     <Value lang="en">Claiming your mail.</Value>
+    <Value lang="zh-cn">正在领取邮件。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
     <Key>/qst mail - claims your Mog Station and reward mail through Mogmail</Key>
     <Value lang="en">/qst mail - claims your Mog Station and reward mail through Mogmail</Value>
+    <Value lang="zh-cn">/qst mail - 通过 Mogmail 领取 Mog Station 邮件和奖励邮件</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
     <Key>WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
     <Value lang="en">WigglyQuest is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
+    <Value lang="zh-cn">Questionable 运行时 WigglyQuest 会被关闭，停止后恢复开启。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>All characters</Key>
+    <Value lang="zh-cn">所有角色</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Mixed</Key>
+    <Value lang="zh-cn">混合</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/MiniTaskController.cs -->
     <Key>[{0}] {1}: {2}</Key>
     <Value lang="en">[{0}] {1}: {2}</Value>
+    <Value lang="zh-cn">[{0}] {1}：{2}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/MiniTaskController.cs -->
     <Key>[{0}] {1}</Key>
     <Value lang="en">[{0}] {1}</Value>
+    <Value lang="zh-cn">[{0}] {1}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestController.cs -->
     <Key>{0} ({1}, sequence {2}, step {3})</Key>
     <Value lang="en">{0} ({1}, sequence {2}, step {3})</Value>
+    <Value lang="zh-cn">{0}（{1}，序列 {2}，步骤 {3}）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Free job gear is collected for you</Key>
     <Value lang="en">Free job gear is collected for you</Value>
+    <Value lang="zh-cn">自动领取免费职业装备</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Between quests, Questionable fetches the free level 80, 89 and 99 job gear once its shop is unlocked and it beats what you wear, then equips your best gear.</Key>
     <Value lang="en">Between quests, Questionable fetches the free level 80, 89 and 99 job gear once its shop is unlocked and it beats what you wear, then equips your best gear.</Value>
+    <Value lang="zh-cn">任务间隙，当对应商店解锁且装备优于当前装备时，Questionable 会领取 80、89、99 级免费职业装备，然后换上最好的装备。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Gear is repaired for you</Key>
     <Value lang="en">Gear is repaired for you</Value>
+    <Value lang="zh-cn">自动修理装备</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Between quests, gear below the set condition is repaired with Dark Matter when one of your crafters can, otherwise at a mender for gil.</Key>
     <Value lang="en">Between quests, gear below the set condition is repaired with Dark Matter when one of your crafters can, otherwise at a mender for gil.</Value>
+    <Value lang="zh-cn">任务间隙，耐久低于设定值的装备会在有对应工匠职业时用暗物质修理，否则在修理工处花费金币修理。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>The Hall of the Novice is run for you</Key>
     <Value lang="en">The Hall of the Novice is run for you</Value>
+    <Value lang="zh-cn">自动完成初心者学堂</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Before a main story quest, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Key>
     <Value lang="en">Before a main story quest, Questionable runs the Hall of the Novice through AutoDuty for the Neophyte's Ring once its exercises are unlocked.</Value>
+    <Value lang="zh-cn">主线任务开始前，练习解锁后 Questionable 会通过 AutoDuty 完成初心者学堂，以获取新手戒指。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Quests waiting on your own duties are set aside</Key>
     <Value lang="en">Quests waiting on your own duties are set aside</Value>
+    <Value lang="zh-cn">需要你亲自打副本的任务会暂时搁置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>A quest that needs a duty you run yourself is put aside, and Questionable carries on with other quests.</Key>
     <Value lang="en">A quest that needs a duty you run yourself is put aside, and Questionable carries on with other quests.</Value>
+    <Value lang="zh-cn">需要你亲自完成副本的任务会被搁置，Questionable 继续做其他任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Failed quest battles are retried</Key>
     <Value lang="en">Failed quest battles are retried</Value>
+    <Value lang="zh-cn">任务战斗失败会自动重试</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>When a quest battle run by Boss Mod fails, Questionable starts it again.</Key>
     <Value lang="en">When a quest battle run by Boss Mod fails, Questionable starts it again.</Value>
+    <Value lang="zh-cn">Boss Mod 执行的任务战斗失败时，Questionable 会重新开始。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Help fix quest paths</Key>
     <Value lang="en">Help fix quest paths</Value>
+    <Value lang="zh-cn">帮助修复任务路径</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/WhatsNew.cs -->
     <Key>Questionable can send whether each quest's path worked, or where and why it stopped, so everyone sees how often a path works. When a quest errors, it also uploads the troubleshooting zip (logs and settings, your character names removed) and gives you a report code. Never your account or IP address. This also applies if you already share.</Key>
     <Value lang="en">Questionable can send whether each quest's path worked, or where and why it stopped, so everyone sees how often a path works. When a quest errors, it also uploads the troubleshooting zip (logs and settings, your character names removed) and gives you a report code. Never your account or IP address. This also applies if you already share.</Value>
+    <Value lang="zh-cn">Questionable 可以上报每个任务路径是否成功，或在哪里、为什么停止，让大家看到路径的成功率。任务出错时还会上传排障压缩包（日志和设置，已去除角色名）并给出报告代码。绝不会上传账号或 IP 地址。如果你已经开启分享，也同样适用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.</Key>
     <Value lang="en">Saved a troubleshooting zip for this error: {0}. If you report it in #questionable-issues, attach this zip.</Value>
+    <Value lang="zh-cn">已为该错误保存排障压缩包：{0}。若要在 #questionable-issues 反馈，请附上此压缩包。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/ReportWarningComponent.cs -->
     <Key>When a quest errors, it also uploads the troubleshooting zip: Questionable's recent log, settings and where you were, with your character names removed. You get a report code to mention in Discord. Zips are kept for 30 days.</Key>
     <Value lang="en">When a quest errors, it also uploads the troubleshooting zip: Questionable's recent log, settings and where you were, with your character names removed. You get a report code to mention in Discord. Zips are kept for 30 days.</Value>
+    <Value lang="zh-cn">任务出错时还会上传排障压缩包：Questionable 的最近日志、设置和所处位置，已去除角色名。你会得到一个报告代码，可在 Discord 中提及。压缩包保留 30 天。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QuickAccessComponent.cs -->
     <Key>Uploaded a troubleshooting zip for this error, report code {0}. If you report it in #questionable-issues, mention this code. A copy is saved in {1}</Key>
     <Value lang="en">Uploaded a troubleshooting zip for this error, report code {0}. If you report it in #questionable-issues, mention this code. A copy is saved in {1}</Value>
+    <Value lang="zh-cn">已为该错误上传排障压缩包，报告代码 {0}。若在 #questionable-issues 反馈，请附上此代码。副本保存在 {1}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/QuestStarter.cs -->
     <Key>This character is already at the stop quest '{0}', moving on.</Key>
     <Value lang="en">This character is already at the stop quest '{0}', moving on.</Value>
+    <Value lang="zh-cn">此角色已停在停止任务「{0}」，继续下一个。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>In use</Key>
     <Value lang="en">In use</Value>
+    <Value lang="zh-cn">使用中</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>HUD layout</Key>
     <Value lang="en">HUD layout</Value>
+    <Value lang="zh-cn">HUD 布局</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared macros</Key>
     <Value lang="en">Shared macros</Value>
+    <Value lang="zh-cn">共享宏</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>UI settings, controls, keybinds and log filters</Key>
     <Value lang="en">UI settings, controls, keybinds and log filters</Value>
+    <Value lang="zh-cn">界面设置、操作、快捷键和日志过滤</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Saved UI data</Key>
     <Value lang="en">Saved UI data</Value>
+    <Value lang="zh-cn">已保存的界面数据</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Hotbars</Key>
     <Value lang="en">Hotbars</Value>
+    <Value lang="zh-cn">快捷栏</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Character macros</Key>
     <Value lang="en">Character macros</Value>
+    <Value lang="zh-cn">角色宏</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>System settings</Key>
     <Value lang="en">System settings</Value>
+    <Value lang="zh-cn">系统设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Applying shared settings...</Key>
     <Value lang="en">Applying shared settings...</Value>
+    <Value lang="zh-cn">正在应用共享设置……</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the character changed or logged out.</Key>
     <Value lang="en">Shared settings not applied: the character changed or logged out.</Value>
+    <Value lang="zh-cn">未应用共享设置：角色已切换或登出。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the game's Config Share window didn't answer.</Key>
     <Value lang="en">Shared settings not applied: the game's Config Share window didn't answer.</Value>
+    <Value lang="zh-cn">未应用共享设置：游戏的配置分享窗口没有响应。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the game showed a Config Share message; read it in the game.</Key>
     <Value lang="en">Shared settings not applied: the game showed a Config Share message; read it in the game.</Value>
+    <Value lang="zh-cn">未应用共享设置：游戏显示了配置分享消息，请在游戏内查看。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: close the game's Config Share window first.</Key>
     <Value lang="en">Shared settings not applied: close the game's Config Share window first.</Value>
+    <Value lang="zh-cn">未应用共享设置：请先关闭游戏的配置分享窗口。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the game couldn't open Config Share.</Key>
     <Value lang="en">Shared settings not applied: the game couldn't open Config Share.</Value>
+    <Value lang="zh-cn">未应用共享设置：游戏无法打开配置分享。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the game didn't ask to confirm the download.</Key>
     <Value lang="en">Shared settings not applied: the game didn't ask to confirm the download.</Value>
+    <Value lang="zh-cn">未应用共享设置：游戏没有弹出下载确认。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the download confirmation changed.</Key>
     <Value lang="en">Shared settings not applied: the download confirmation changed.</Value>
+    <Value lang="zh-cn">未应用共享设置：下载确认界面发生变化。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings not applied: the game reported a download error; read its message.</Key>
     <Value lang="en">Shared settings not applied: the game reported a download error; read its message.</Value>
+    <Value lang="zh-cn">未应用共享设置：游戏报告下载错误，请查看其消息。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Shared settings applied.</Key>
     <Value lang="en">Shared settings applied.</Value>
+    <Value lang="zh-cn">共享设置已应用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Shared settings</Key>
     <Value lang="en">Shared settings</Value>
+    <Value lang="zh-cn">共享设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Copies settings from a Config Share code onto your characters: make the code with the game's Config Share on the character to copy from. This overwrites the ticked parts on each character and can't be undone.</Key>
     <Value lang="en">Copies settings from a Config Share code onto your characters: make the code with the game's Config Share on the character to copy from. This overwrites the ticked parts on each character and can't be undone.</Value>
+    <Value lang="zh-cn">将配置分享代码中的设置应用到你的角色：在要复制设置的角色上，用游戏内的配置分享生成代码。这会覆盖每个角色勾选的部分，且无法撤销。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Apply to each character in the list</Key>
     <Value lang="en">Apply to each character in the list</Value>
+    <Value lang="zh-cn">应用到列表中的每个角色</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Before questing on a character, Questionable downloads the code's settings once. A new code is applied again.</Key>
     <Value lang="en">Before questing on a character, Questionable downloads the code's settings once. A new code is applied again.</Value>
+    <Value lang="zh-cn">在角色开始做任务前，Questionable 会下载一次代码中的设置。更换代码后会重新应用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Share code</Key>
     <Value lang="en">Share code</Value>
+    <Value lang="zh-cn">分享代码</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Apply to this character now</Key>
     <Value lang="en">Apply to this character now</Value>
+    <Value lang="zh-cn">立即应用到此角色</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Needs a 16-character code and at least one ticked part.</Key>
     <Value lang="en">Needs a 16-character code and at least one ticked part.</Value>
+    <Value lang="zh-cn">需要 16 位代码，并至少勾选一项。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/ConfigShare.cs -->
     <Key>Config Share only works on your home world, in a city or an inn.</Key>
     <Value lang="en">Config Share only works on your home world, in a city or an inn.</Value>
+    <Value lang="zh-cn">配置分享仅能在自己的主服务器、城市或旅馆中使用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CharacterRun.cs -->
     <Key>Shared settings skipped on {0}: couldn't get to a city or inn on the home world.</Key>
     <Value lang="en">Shared settings skipped on {0}: couldn't get to a city or inn on the home world.</Value>
+    <Value lang="zh-cn">{0} 跳过共享设置：无法在主服务器的城市或旅馆中到达。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
     <Key>/qst sim [questId] [sequence] [step] - simulates the quest, from where you are if no sequence is given (opens the quest sim window if no questId is given)</Key>
     <Value lang="en">/qst sim [questId] [sequence] [step] - simulates the quest, from where you are if no sequence is given (opens the quest sim window if no questId is given)</Value>
+    <Value lang="zh-cn">/qst sim [任务ID] [序列] [步骤] - 模拟任务；未指定序列时从当前位置开始（未指定任务ID时打开任务模拟窗口）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Quest sim</Key>
     <Value lang="en">Quest sim</Value>
+    <Value lang="zh-cn">任务模拟</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Quest name or ID</Key>
     <Value lang="en">Quest name or ID</Value>
+    <Value lang="zh-cn">任务名称或 ID</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Not accepted yet: start the sim in sequence 0 to accept it.</Key>
     <Value lang="en">Not accepted yet: start the sim in sequence 0 to accept it.</Value>
+    <Value lang="zh-cn">尚未接取：从序列 0 开始模拟即可接取。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>you are here</Key>
     <Value lang="en">you are here</Value>
+    <Value lang="zh-cn">你在这里</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>The sim is here</Key>
     <Value lang="en">The sim is here</Value>
+    <Value lang="zh-cn">模拟位置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Interaction</Key>
     <Value lang="en">Interaction</Value>
+    <Value lang="zh-cn">交互</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Target</Key>
     <Value lang="en">Target</Value>
+    <Value lang="zh-cn">目标</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestSimWindow.cs -->
     <Key>Start sim here. Press Play in the Questionable window to run it.</Key>
     <Value lang="en">Start sim here. Press Play in the Questionable window to run it.</Value>
+    <Value lang="zh-cn">从此处开始模拟。在 Questionable 窗口点击「开始」运行。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/PluginSwitch.cs -->
     <Key>Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Key>
     <Value lang="en">Boss Mod Reborn is switched off while Questionable runs; it comes back on when Questionable stops.</Value>
+    <Value lang="zh-cn">Questionable 运行时 Boss Mod Reborn 会被关闭，停止后恢复开启。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Stop at duties without Duty Support</Key>
     <Value lang="en">Stop at duties without Duty Support</Value>
+    <Value lang="zh-cn">在没有剧情辅助器的副本处停止</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/ProfilesConfigComponent.cs -->
     <Key>Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Key>
     <Value lang="en">Only in a list run. For duties such as Thornmarch: each character stops there and the list moves on to the next, so you can run them together later. Applies even if the duty could be run unsynced.</Value>
+    <Value lang="zh-cn">仅在列表运行时生效。对于荆棘丛生这类副本：每个角色在此停止，列表继续下一个，方便之后一起打。即使该副本可以解限单刷也适用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Interactions/Duty.cs -->
     <Key>Stopped at '{0}': it has no Duty Support, so the list moves on.</Key>
     <Value lang="en">Stopped at '{0}': it has no Duty Support, so the list moves on.</Value>
+    <Value lang="zh-cn">已在「{0}」停止：该副本没有剧情辅助器，列表继续下一个。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Preview</Key>
     <Value lang="en">Preview</Value>
+    <Value lang="zh-cn">预览</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Hide preview</Key>
     <Value lang="en">Hide preview</Value>
+    <Value lang="zh-cn">隐藏预览</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Shows what Do dailies would do right now, without starting it.</Key>
     <Value lang="en">Shows what Do dailies would do right now, without starting it.</Value>
+    <Value lang="zh-cn">显示「执行日常」现在会做什么，不会实际开始。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Do dailies preview</Key>
     <Value lang="en">Do dailies preview</Value>
+    <Value lang="zh-cn">执行日常预览</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Unlocks and rank-ups</Key>
     <Value lang="en">Unlocks and rank-ups</Value>
+    <Value lang="zh-cn">解锁与升级</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Dailies it would take</Key>
     <Value lang="en">Dailies it would take</Value>
+    <Value lang="zh-cn">将执行的日常</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/AlliedSocietyComponent.cs -->
     <Key>Nothing to do right now.</Key>
     <Value lang="en">Nothing to do right now.</Value>
+    <Value lang="zh-cn">现在没有可执行的内容。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/JournalComponents/QuestJournalUtils.cs -->
     <Key>Report this quest's path</Key>
     <Value lang="en">Report this quest's path</Value>
+    <Value lang="zh-cn">反馈此任务的路径</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/PathData/PathDataUpdater.cs -->
     <Key>Update check failed; trying again in 10 minutes</Key>
     <Value lang="en">Update check failed; trying again in 10 minutes</Value>
+    <Value lang="zh-cn">更新检查失败，将在 10 分钟后重试</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestComponents/QueueComponent.cs -->
     <Key>Hold CTRL to replace the list with this saved list.</Key>
     <Value lang="en">Hold CTRL to replace the list with this saved list.</Value>
+    <Value lang="zh-cn">按住 CTRL 用此保存的列表替换当前列表。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <Key>{0} wasn't high quality; crafting it again (try {1} of {2}).</Key>
     <Value lang="en">{0} wasn't high quality; crafting it again (try {1} of {2}).</Value>
+    <Value lang="zh-cn">{0} 品质不足，正在重新制作（第 {1} 次，共 {2} 次）。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/Steps/Shared/Craft.cs -->
     <Key>Artisan made too few {0}; crafting again (try {1} of {2}).</Key>
     <Value lang="en">Artisan made too few {0}; crafting again (try {1} of {2}).</Value>
+    <Value lang="zh-cn">Artisan 制作的 {0} 数量不足，正在重新制作（第 {1} 次，共 {2} 次）。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/External/BossModIpc.cs -->
     <Key>Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset.</Key>
     <Value lang="en">Boss Mod's AI was switched on during the fight; Questionable switched it off again, since it fights Questionable's preset.</Value>
+    <Value lang="zh-cn">战斗中 Boss Mod 的 AI 被开启，Questionable 已再次关闭，因为其战斗会干扰 Questionable 的预设。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Validation/Validators/JsonSchemaValidator.cs -->
     <Key>The step doesn't match the path schema.</Key>
     <Value lang="en">The step doesn't match the path schema.</Value>
+    <Value lang="zh-cn">该步骤不符合路径格式规范。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/PathEditorSession.cs -->
     <Key>A step has to be a JSON object.</Key>
     <Value lang="en">A step has to be a JSON object.</Value>
+    <Value lang="zh-cn">步骤必须是 JSON 对象。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Mount</Key>
     <Value lang="en">Mount</Value>
+    <Value lang="zh-cn">坐骑</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>MappingTheRealm decides</Key>
     <Value lang="en">MappingTheRealm decides</Value>
+    <Value lang="zh-cn">由 MappingTheRealm 决定</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Yes</Key>
     <Value lang="en">Yes</Value>
+    <Value lang="zh-cn">是</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>No</Key>
     <Value lang="en">No</Value>
+    <Value lang="zh-cn">否</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>{0} settings</Key>
     <Value lang="en">{0} settings</Value>
+    <Value lang="zh-cn">{0} 设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Enemy Spawn Type</Key>
     <Value lang="en">Enemy Spawn Type</Value>
+    <Value lang="zh-cn">敌人出现方式</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Not set</Key>
     <Value lang="en">Not set</Value>
+    <Value lang="zh-cn">未设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Enemy Data IDs</Key>
     <Value lang="en">Enemy Data IDs</Value>
+    <Value lang="zh-cn">敌人 Data ID</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Next Quest ID</Key>
     <Value lang="en">Next Quest ID</Value>
+    <Value lang="zh-cn">下一个任务 ID</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
@@ -9852,491 +10018,589 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Item ID</Key>
     <Value lang="en">Item ID</Value>
+    <Value lang="zh-cn">物品 ID</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Item Count</Key>
     <Value lang="en">Item Count</Value>
+    <Value lang="zh-cn">物品数量</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Quest flags</Key>
     <Value lang="en">Quest flags</Value>
+    <Value lang="zh-cn">任务标记</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The quest's variables once this step is done (CompletionQuestVariablesFlags).</Key>
     <Value lang="en">The quest's variables once this step is done (CompletionQuestVariablesFlags).</Value>
+    <Value lang="zh-cn">此步骤完成后的任务变量（CompletionQuestVariablesFlags）。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Use the quest's current values</Key>
     <Value lang="en">Use the quest's current values</Value>
+    <Value lang="zh-cn">使用任务当前值</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The quest has to be accepted.</Key>
     <Value lang="en">The quest has to be accepted.</Value>
+    <Value lang="zh-cn">任务必须已接取。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Dialogue choices</Key>
     <Value lang="en">Dialogue choices</Value>
+    <Value lang="zh-cn">对话选项</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Prompt</Key>
     <Value lang="en">Prompt</Value>
+    <Value lang="zh-cn">提示</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Answer</Key>
     <Value lang="en">Answer</Value>
+    <Value lang="zh-cn">回答</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Add choice</Key>
     <Value lang="en">Add choice</Value>
+    <Value lang="zh-cn">添加选项</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Add from this quest's dialogue</Key>
     <Value lang="en">Add from this quest's dialogue</Value>
+    <Value lang="zh-cn">从此任务对话中添加</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Apply</Key>
     <Value lang="en">Apply</Value>
+    <Value lang="zh-cn">应用</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Revert</Key>
     <Value lang="en">Revert</Value>
+    <Value lang="zh-cn">还原</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Apply or revert the JSON to use the form again.</Key>
     <Value lang="en">Apply or revert the JSON to use the form again.</Value>
+    <Value lang="zh-cn">应用或还原 JSON 后才能继续使用表单。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/PathEditorSession.cs -->
     <Key>Unknown property '{0}'.</Key>
     <Value lang="en">Unknown property '{0}'.</Value>
+    <Value lang="zh-cn">未知属性「{0}」。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Utils/QuestSelector.cs -->
     <Key>Open quest...</Key>
     <Value lang="en">Open quest...</Value>
+    <Value lang="zh-cn">打开任务……</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
     <Key>/qst editor [questId] - opens the path editor on that quest, or on the current one</Key>
     <Value lang="en">/qst editor [questId] - opens the path editor on that quest, or on the current one</Value>
+    <Value lang="zh-cn">/qst editor [任务ID] - 在指定任务上打开路径编辑器，未指定时打开当前任务</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
     <Key>/qst whatsnew - shows what changed in recent updates</Key>
     <Value lang="en">/qst whatsnew - shows what changed in recent updates</Value>
+    <Value lang="zh-cn">/qst whatsnew - 显示最近更新的变更</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Controller/CommandHandler.cs -->
     <Key>'{0}' is not a quest ID.</Key>
     <Value lang="en">'{0}' is not a quest ID.</Value>
+    <Value lang="zh-cn">「{0}」不是任务 ID。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The NPC or object this step uses (its base id). 'Use target' fills it in.</Key>
     <Value lang="en">The NPC or object this step uses (its base id). 'Use target' fills it in.</Value>
+    <Value lang="zh-cn">此步骤使用的 NPC 或物体（基础 ID）。点击「使用目标」可自动填入。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Use target</Key>
     <Value lang="en">Use target</Value>
+    <Value lang="zh-cn">使用目标</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Sets Data ID, position and zone from your target.</Key>
     <Value lang="en">Sets Data ID, position and zone from your target.</Value>
+    <Value lang="zh-cn">根据目标设置 Data ID、位置和区域。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Use my position</Key>
     <Value lang="en">Use my position</Value>
+    <Value lang="zh-cn">使用我的位置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Where the step happens; Questionable travels here first.</Key>
     <Value lang="en">Where the step happens; Questionable travels here first.</Value>
+    <Value lang="zh-cn">步骤发生的位置，Questionable 会先前往此处。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The zone the step happens in.</Key>
     <Value lang="en">The zone the step happens in.</Value>
+    <Value lang="zh-cn">步骤所在的区域。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>default</Key>
     <Value lang="en">default</Value>
+    <Value lang="zh-cn">默认</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>How close to get before the step runs, in yalms. Empty uses the default.</Key>
     <Value lang="en">How close to get before the step runs, in yalms. Empty uses the default.</Value>
+    <Value lang="zh-cn">步骤执行前需要接近的距离（米）。留空使用默认值。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Whether to ride on the way to this step. No also gets you off the mount at the step.</Key>
     <Value lang="en">Whether to ride on the way to this step. No also gets you off the mount at the step.</Value>
+    <Value lang="zh-cn">前往此步骤途中是否骑乘坐骑。选择「否」还会在步骤处下坐骑。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>A note for path writers; Questionable ignores it.</Key>
     <Value lang="en">A note for path writers; Questionable ignores it.</Value>
+    <Value lang="zh-cn">给路径作者的备注，Questionable 会忽略。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>When the enemies appear: after this step's interaction, item, action or emote, on entering the area, or already there.</Key>
     <Value lang="en">When the enemies appear: after this step's interaction, item, action or emote, on entering the area, or already there.</Value>
+    <Value lang="zh-cn">敌人出现时机：此步骤的交互、物品、技能或情感动作之后，进入区域时，或已经存在。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Base ids of the enemies to kill, separated by commas.</Key>
     <Value lang="en">Base ids of the enemies to kill, separated by commas.</Value>
+    <Value lang="zh-cn">要击杀的敌人基础 ID，用逗号分隔。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The quest to go on with after handing this one in.</Key>
     <Value lang="en">The quest to go on with after handing this one in.</Value>
+    <Value lang="zh-cn">提交此任务后要继续接取的任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>The item this step uses, equips, buys or crafts.</Key>
     <Value lang="en">The item this step uses, equips, buys or crafts.</Value>
+    <Value lang="zh-cn">此步骤使用、装备、购买或制作的物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>How many; 0 leaves it to the step type's default.</Key>
     <Value lang="en">How many; 0 leaves it to the step type's default.</Value>
+    <Value lang="zh-cn">数量；0 表示使用该步骤类型的默认值。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Hold CTRL to delete this step.</Key>
     <Value lang="en">Hold CTRL to delete this step.</Value>
+    <Value lang="zh-cn">按住 CTRL 删除此步骤。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Talks to or uses the target (Data ID).</Key>
     <Value lang="en">Talks to or uses the target (Data ID).</Value>
+    <Value lang="zh-cn">与目标（Data ID）对话或使用它。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Travels to the position.</Key>
     <Value lang="en">Travels to the position.</Value>
+    <Value lang="zh-cn">前往该位置。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Attunes to the aethernet shard.</Key>
     <Value lang="en">Attunes to the aethernet shard.</Value>
+    <Value lang="zh-cn">与以太之光碎片共鸣。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Attunes to the aetheryte.</Key>
     <Value lang="en">Attunes to the aetheryte.</Value>
+    <Value lang="zh-cn">与以太之光共鸣。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Makes the aetheryte a free or favored destination.</Key>
     <Value lang="en">Makes the aetheryte a free or favored destination.</Value>
+    <Value lang="zh-cn">将以太之光设为免费或收藏目的地。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Attunes to the aether current.</Key>
     <Value lang="en">Attunes to the aether current.</Value>
+    <Value lang="zh-cn">与风脉共鸣。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Fights the enemies; the spawn type says when they appear.</Key>
     <Value lang="en">Fights the enemies; the spawn type says when they appear.</Value>
+    <Value lang="zh-cn">与敌人战斗；出现方式决定其出现时机。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Uses the item, on the target if a Data ID is set.</Key>
     <Value lang="en">Uses the item, on the target if a Data ID is set.</Value>
+    <Value lang="zh-cn">使用物品；设置了 Data ID 时对目标使用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Equips the item.</Key>
     <Value lang="en">Equips the item.</Value>
+    <Value lang="zh-cn">装备物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Takes the item off.</Key>
     <Value lang="en">Takes the item off.</Value>
+    <Value lang="zh-cn">卸下物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Buys the item.</Key>
     <Value lang="en">Buys the item.</Value>
+    <Value lang="zh-cn">购买物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Equips the recommended gear.</Key>
     <Value lang="en">Equips the recommended gear.</Value>
+    <Value lang="zh-cn">装备推荐装备。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Says a line in chat.</Key>
     <Value lang="en">Says a line in chat.</Value>
+    <Value lang="zh-cn">在聊天中发言。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Does the emote, at the target if a Data ID is set.</Key>
     <Value lang="en">Does the emote, at the target if a Data ID is set.</Value>
+    <Value lang="zh-cn">做情感动作；设置了 Data ID 时对目标做。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Uses the action, on the target if a Data ID is set.</Key>
     <Value lang="en">Uses the action, on the target if a Data ID is set.</Value>
+    <Value lang="zh-cn">使用技能；设置了 Data ID 时对目标使用。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Removes a status from you.</Key>
     <Value lang="en">Removes a status from you.</Value>
+    <Value lang="zh-cn">移除自身状态。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Waits until the object is at the position.</Key>
     <Value lang="en">Waits until the object is at the position.</Value>
+    <Value lang="zh-cn">等待物体到达该位置。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Follows the NPC (Data ID) until it reaches the position.</Key>
     <Value lang="en">Follows the NPC (Data ID) until it reaches the position.</Value>
+    <Value lang="zh-cn">跟随 NPC（Data ID）直到其到达该位置。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Stops for the player to do this part by hand.</Key>
     <Value lang="en">Stops for the player to do this part by hand.</Value>
+    <Value lang="zh-cn">暂停，由玩家手动完成此部分。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Runs the duty with AutoDuty.</Key>
     <Value lang="en">Runs the duty with AutoDuty.</Value>
+    <Value lang="zh-cn">使用 AutoDuty 执行副本。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Starts the solo duty (quest battle).</Key>
     <Value lang="en">Starts the solo duty (quest battle).</Value>
+    <Value lang="zh-cn">开始单人任务（任务战斗）。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Jumps from the position to the jump destination.</Key>
     <Value lang="en">Jumps from the position to the jump destination.</Value>
+    <Value lang="zh-cn">从该位置跳向跳跃目标。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Dives underwater.</Key>
     <Value lang="en">Dives underwater.</Value>
+    <Value lang="zh-cn">潜入水下。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Crafts the item with Artisan.</Key>
     <Value lang="en">Crafts the item with Artisan.</Value>
+    <Value lang="zh-cn">使用 Artisan 制作物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Gathers the items with Gather &amp; Chill.</Key>
     <Value lang="en">Gathers the items with Gather &amp; Chill.</Value>
+    <Value lang="zh-cn">使用 Gather &amp; Chill 采集物品。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>A snipe point; Automaton's auto-snipe does it, otherwise the player.</Key>
     <Value lang="en">A snipe point; Automaton's auto-snipe does it, otherwise the player.</Value>
+    <Value lang="zh-cn">狙击点；由 Automaton 的自动狙击完成，否则由玩家完成。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Creates a gear set for the current job.</Key>
     <Value lang="en">Creates a gear set for the current job.</Value>
+    <Value lang="zh-cn">为当前职业创建套装。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Updates the current job's gear set.</Key>
     <Value lang="en">Updates the current job's gear set.</Value>
+    <Value lang="zh-cn">更新当前职业的套装。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Switches class or job.</Key>
     <Value lang="en">Switches class or job.</Value>
+    <Value lang="zh-cn">切换职业。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Unlocks the chocobo porter at the target.</Key>
     <Value lang="en">Unlocks the chocobo porter at the target.</Value>
+    <Value lang="zh-cn">解锁目标处的陆行鸟出租点。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Shows instructions; the player does this part by hand.</Key>
     <Value lang="en">Shows instructions; the player does this part by hand.</Value>
+    <Value lang="zh-cn">显示说明，由玩家手动完成此部分。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Picks up the quest from the target.</Key>
     <Value lang="en">Picks up the quest from the target.</Value>
+    <Value lang="zh-cn">从目标处接取任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Hands in the quest at the target.</Key>
     <Value lang="en">Hands in the quest at the target.</Value>
+    <Value lang="zh-cn">在目标处提交任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Catches the fish with Feesh.</Key>
     <Value lang="en">Catches the fish with Feesh.</Value>
+    <Value lang="zh-cn">使用 Feesh 钓鱼。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Switches to the next open priority quest.</Key>
     <Value lang="en">Switches to the next open priority quest.</Value>
+    <Value lang="zh-cn">切换到下一个可进行的优先任务。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Fills the Beastmaster gauges.</Key>
     <Value lang="en">Fills the Beastmaster gauges.</Value>
+    <Value lang="zh-cn">填充驯兽师计量槽。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Puts the pet on a battlehorn.</Key>
     <Value lang="en">Puts the pet on a battlehorn.</Value>
+    <Value lang="zh-cn">将宠物放入战号。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Catches the pet for the Master's Bestiary.</Key>
     <Value lang="en">Catches the pet for the Master's Bestiary.</Value>
+    <Value lang="zh-cn">为驯兽师图鉴捕捉宠物。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Only travels; nothing is done at the position.</Key>
     <Value lang="en">Only travels; nothing is done at the position.</Value>
+    <Value lang="zh-cn">仅前往，不在该位置执行操作。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>your saved copy</Key>
     <Value lang="en">your saved copy</Value>
+    <Value lang="zh-cn">你的保存副本</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Loaded from your Quests folder; it overrides Questionable's own path for this quest.</Key>
     <Value lang="en">Loaded from your Quests folder; it overrides Questionable's own path for this quest.</Value>
+    <Value lang="zh-cn">从你的 Quests 文件夹加载，会覆盖 Questionable 自带的任务路径。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults).</Key>
     <Value lang="en">Writes the path to your user quest directory and reloads all quest data (Ctrl+S).\nSaving reformats the file (property order, omitted defaults).</Value>
+    <Value lang="zh-cn">将路径写入用户任务目录并重新加载全部任务数据（Ctrl+S）。\n保存会重排文件格式（属性顺序、省略默认值）。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Remove my saved copy</Key>
     <Value lang="en">Remove my saved copy</Value>
+    <Value lang="zh-cn">移除我的保存副本</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Hold CTRL to delete your saved file. Questionable's own path is used again.</Key>
     <Value lang="en">Hold CTRL to delete your saved file. Questionable's own path is used again.</Value>
+    <Value lang="zh-cn">按住 CTRL 删除你的保存文件，之后重新使用 Questionable 自带路径。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>The game is on this step.</Key>
     <Value lang="en">The game is on this step.</Value>
+    <Value lang="zh-cn">游戏当前处于此步骤。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Removed {0} saved file(s) for this quest.</Key>
     <Value lang="en">Removed {0} saved file(s) for this quest.</Value>
+    <Value lang="zh-cn">已移除此任务的 {0} 个保存文件。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Use hovered item</Key>
     <Value lang="en">Use hovered item</Value>
+    <Value lang="zh-cn">使用悬停物品</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Use {0}</Key>
     <Value lang="en">Use {0}</Value>
+    <Value lang="zh-cn">使用 {0}</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>Hover an item in your inventory or key items, then click here to fill in its id.</Key>
     <Value lang="en">Hover an item in your inventory or key items, then click here to fill in its id.</Value>
+    <Value lang="zh-cn">将鼠标悬停在背包或关键物品上，然后点击此处填入其 ID。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorWindow.cs -->
     <Key>Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first.</Key>
     <Value lang="en">Reload this quest from disk, e.g. after editing the file in a text editor. Save or discard your changes first.</Value>
+    <Value lang="zh-cn">从磁盘重新加载此任务，例如在文本编辑器中修改文件之后。请先保存或放弃更改。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Gameplay</Key>
     <Value lang="en">Gameplay</Value>
+    <Value lang="zh-cn">游戏玩法</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Path writing</Key>
     <Value lang="en">Path writing</Value>
+    <Value lang="zh-cn">路径编写</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Debug readouts</Key>
     <Value lang="en">Debug readouts</Value>
+    <Value lang="zh-cn">调试信息</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/DebugConfigComponent.cs -->
     <Key>Stop MSQ</Key>
     <Value lang="en">Stop MSQ</Value>
+    <Value lang="zh-cn">停止主线</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Utils/ImGuiComponentsLocal.cs -->
     <Key>Type to narrow down the list.</Key>
     <Value lang="en">Type to narrow down the list.</Value>
+    <Value lang="zh-cn">输入以筛选列表。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/PathEditorComponents/StepFormComponent.cs -->
     <Key>No travel (1)</Key>
     <Value lang="en">No travel (1)</Value>
+    <Value lang="zh-cn">不传送（1）</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
     <Key>Collapse menu</Key>
     <Value lang="en">Collapse menu</Value>
+    <Value lang="zh-cn">收起菜单</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
     <Key>Expand menu</Key>
     <Value lang="en">Expand menu</Value>
+    <Value lang="zh-cn">展开菜单</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
     <Key>Search settings</Key>
     <Value lang="en">Search settings</Value>
+    <Value lang="zh-cn">搜索设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
     <Key>Widen the window to search settings</Key>
     <Value lang="en">Widen the window to search settings</Value>
+    <Value lang="zh-cn">加宽窗口以搜索设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/Common/Ui/QstWidgets.cs -->
     <Key>No settings found</Key>
     <Value lang="en">No settings found</Value>
+    <Value lang="zh-cn">未找到设置</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Show remaining tasks</Key>
     <Value lang="en">Show remaining tasks</Value>
+    <Value lang="zh-cn">显示剩余任务</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
     <Key>Lists what Questionable is doing now and the next few steps in the quest window.</Key>
     <Value lang="en">Lists what Questionable is doing now and the next few steps in the quest window.</Value>
+    <Value lang="zh-cn">在任务窗口列出 Questionable 当前正在做什么，以及接下来几步。</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Configuration.cs -->
@@ -11900,6 +12164,7 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Add repository</Key>
     <Value lang="en">Add repository</Value>
+    <Value lang="zh-cn">添加仓库</Value>
     <Value lang="ja-jp">リポジトリを追加</Value>
     <Value lang="zh-tw">新增倉庫</Value>
   </Entry>
@@ -11907,6 +12172,7 @@ Right click: Copy without .json</Value>
     <!-- DEPRECATED -->
     <Key>{0} is already installed or its files are in use.</Key>
     <Value lang="en">{0} is already installed or its files are in use.</Value>
+    <Value lang="zh-cn">{0} 已安装或其文件正在使用中。</Value>
     <Value lang="ja-jp">{0} はすでにインストールされているか、ファイルが使用中です。</Value>
     <Value lang="zh-tw">{0} 已安裝，或其檔案正在使用中。</Value>
   </Entry>
@@ -11914,6 +12180,7 @@ Right click: Copy without .json</Value>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/PluginConfigComponent.cs -->
     <Key>Could not enable recommended options on {0}. Open the plugin config to enable them.</Key>
     <Value lang="en">Could not enable recommended options on {0}. Open the plugin config to enable them.</Value>
+    <Value lang="zh-cn">无法为 {0} 启用推荐选项。请打开插件设置手动启用。</Value>
     <Value lang="ja-jp">{0} の推奨オプションを有効にできませんでした。プラグイン設定を開いて手動で有効にしてください。</Value>
     <Value lang="zh-tw">無法在 {0} 上啟用建議選項。請開啟外掛設定後手動啟用。</Value>
   </Entry>
