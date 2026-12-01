@@ -1,4 +1,4 @@
-name: Auto release on watched branch push
+name: Auto release on main push
 
 on:
   push:
@@ -27,8 +27,6 @@ jobs:
       version: ${{ steps.get-version.outputs.version }}
       should-release: ${{ steps.check-release.outputs.should-release }}
       tag-exists: ${{ steps.check-tag.outputs.exists }}
-      testing: ${{ steps.is-testing.outputs.testing }}
-      branch: ${{ steps.is-testing.outputs.branch }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,18 +48,6 @@ jobs:
           fi
           echo "version=$VERSION" >> $GITHUB_OUTPUT
           echo "Detected version: $VERSION"
-
-      - name: Check if branch is testing
-        id: is-testing
-        run: |
-          BRANCH=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}
-          if [ "$BRANCH" = "new-main" ]; then
-            echo "testing=false" >> $GITHUB_OUTPUT
-            echo "branch=latest" >> $GITHUB_OUTPUT
-          else
-            echo "testing=true" >> $GITHUB_OUTPUT
-            echo "branch=testing" >> $GITHUB_OUTPUT
-          fi
 
       - name: Check if tag already exists
         id: check-tag
@@ -193,7 +179,7 @@ jobs:
           files: |
             release/*
           draft: false
-          prerelease: ${{ needs.detect-version-change.outputs.testing }}
+          prerelease: false
 
       - name: Publish to DalamudPlugins repo
         uses: actions/checkout@v4
