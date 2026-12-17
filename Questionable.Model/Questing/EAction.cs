@@ -133,5 +133,6 @@ public static class EActionExtensions
         or EAction.ShroudedLuminescence
         or EAction.BigSneeze
         or EAction.TrickstersTreat
-        or EAction.TreatersTrick;
+        or EAction.TreatersTrick
+        or EAction.StarlightBell;
 }
