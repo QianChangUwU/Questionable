@@ -76,6 +76,7 @@ public enum EAction
     PruningPirouette = 45127,
     RoaringEggscapade = 42039,
     TheSpriganator = 42038,
+    StarlightBell = 48515,
 
     Prospect = 227,
     CollectMiner = 240,
