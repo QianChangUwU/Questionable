@@ -339,6 +339,14 @@ internal sealed class MovementController
             return;
         }
 
+        if (!fly && Vector3.Distance(playerPosition.Value, to) < Destination.StopDistance &&
+            MathF.Abs(playerPosition.Value.Y - to.Y) <= Destination.VerticalStopDistance)
+        {
+            logger.LogInformation("Already within stop distance of {Destination}, skipping pathfinding", Destination);
+            MovementStartedAt = DateTime.Now;
+            return;
+        }
+
         Vector3 startPosition = playerPosition.Value;
         if (fly && aetheryteData.CalculateDistance(startPosition, clientState.TerritoryType,
             EAetheryteLocation.CoerthasCentralHighlandsCampDragonhead) < 11f)

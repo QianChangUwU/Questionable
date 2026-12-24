@@ -189,6 +189,7 @@ internal sealed class NavmeshIpc : Ipc
     private const int Ready = 2;
     private const int Arrived = 5;
     private const int PlanFailed = 8;
+    private const float MaxPartialEndpointDistance = 12f;
 
     private readonly ILogger<NavexIpc> _logger;
     private readonly object _syncRoot = new();
@@ -272,6 +273,7 @@ internal sealed class NavmeshIpc : Ipc
         CancelReadyPlan();
         ulong planId = 0;
         bool readyForExecution = false;
+        bool replannedPartialEndpoint = false;
         try
         {
             planId = _planCreate.InvokeFunc(localPlayerPosition, targetPosition, GetNavigationMode(fly), 0.25f);
@@ -305,6 +307,28 @@ internal sealed class NavmeshIpc : Ipc
                         readyForExecution = true;
                         return [localPlayerPosition, .. waypoints];
                     case PlanFailed:
+                        List<Vector3> partialWaypoints = info.Waypoints ?? [];
+                        if (!replannedPartialEndpoint && partialWaypoints.Count > 0)
+                        {
+                            Vector3 partialEnd = partialWaypoints[^1];
+                            float remainingDistance = Vector3.Distance(partialEnd, targetPosition);
+                            if (remainingDistance <= MaxPartialEndpointDistance)
+                            {
+                                replannedPartialEndpoint = true;
+                                _logger.LogInformation(
+                                    "Navex returned partial route ({Count} points) ending {Distance:F1}m from target; re-planning to reachable endpoint {Endpoint}",
+                                    partialWaypoints.Count, remainingDistance, partialEnd);
+
+                                ReleasePlan(planId);
+                                planId = _planCreate.InvokeFunc(localPlayerPosition, partialEnd,
+                                    GetNavigationMode(fly), 0.25f);
+                                lock (_syncRoot)
+                                    _planningPlanId = planId;
+                                if (planId == 0)
+                                    return [];
+                                continue;
+                            }
+                        }
                         return [];
                     default:
                         throw new InvalidOperationException($"Navex plan {planId} ended in state {info.State}");
