@@ -32,8 +32,7 @@ internal sealed class MovementController
     IFramework framework,
     Lazy<QuestController> questController,
     ILogger<MovementController> logger,
-    IGameInteropProvider gameInteropProvider,
-    IGameConfig gameConfig) : IDisposable
+    IGameInteropProvider gameInteropProvider) : IDisposable
 {
     public const float DefaultVerticalInteractionDistance = 1.95f;
     private const int MaxPartialFollowupAttempts = 4;
@@ -43,7 +42,7 @@ internal sealed class MovementController
     private CancellationTokenSource? _cancellationTokenSource;
     private Task<List<Vector3>>? _pathfindTask;
     private readonly DirectMovementRunner _directMovement =
-        new(gameInteropProvider, gameConfig, objectTable, condition);
+        new(gameInteropProvider, objectTable, condition);
 
     private bool _partialInProgress;
     private int _partialFollowupAttempts;
@@ -698,7 +697,6 @@ internal sealed class MovementController
             [FieldOffset(21)] public bool HasMovementInput;
         }
 
-        private readonly IGameConfig _gameConfig;
         private readonly IObjectTable _objectTable;
         private readonly ICondition _condition;
         private readonly List<Vector3> _waypoints = [];
@@ -717,7 +715,6 @@ internal sealed class MovementController
 
         private Vector3 _desiredPosition;
         private bool _fly;
-        private bool _legacyMode;
         private bool _holdPosition;
         private float _finalTolerance = 0.2f;
         private float _bestWaypointDistance;
@@ -725,10 +722,9 @@ internal sealed class MovementController
         private DateTime _nextStuckJumpAtUtc;
         private DateTime _deadlineUtc;
 
-        public DirectMovementRunner(IGameInteropProvider gameInteropProvider, IGameConfig gameConfig,
+        public DirectMovementRunner(IGameInteropProvider gameInteropProvider,
             IObjectTable objectTable, ICondition condition)
         {
-            _gameConfig = gameConfig;
             _objectTable = objectTable;
             _condition = condition;
             gameInteropProvider.InitializeFromAttributes(this);
@@ -780,7 +776,6 @@ internal sealed class MovementController
             _lastProgressAtUtc = now;
             _nextStuckJumpAtUtc = now;
             _deadlineUtc = now.Add(timeout);
-            UpdateLegacyMode();
 
             IsActive = true;
             Enabled = true;
@@ -864,8 +859,6 @@ internal sealed class MovementController
                     _nextStuckJumpAtUtc = now.AddSeconds(1.5);
                 }
             }
-
-            UpdateLegacyMode();
         }
 
         private void Fail(string reason)
@@ -873,18 +866,6 @@ internal sealed class MovementController
             Stop();
             HasFailed = true;
             FailureReason = reason;
-        }
-
-        private void UpdateLegacyMode()
-        {
-            try
-            {
-                _legacyMode = _gameConfig.UiControl.TryGetUInt("MoveMode", out uint mode) && mode == 1;
-            }
-            catch (Exception)
-            {
-                _legacyMode = false;
-            }
         }
 
         private static float NormalizeAngle(float r)
@@ -928,9 +909,11 @@ internal sealed class MovementController
             float refDir = player.Rotation;
             CameraManager* cameraManager = CameraManager.Instance();
             Camera* activeCamera = cameraManager != null ? cameraManager->GetActiveCamera() : null;
+            bool isCameraOrientationActive = *(byte*)((byte*)self + 0x3F) != 0;
+            bool isCameraRelativeMode = *(byte*)((byte*)self + 0x3E) != 0;
             if (activeCamera != null &&
-                (*(byte*)((byte*)self + 0x3F) != 0 ||
-                 (_legacyMode && activeCamera->ZoomMode != CameraZoomMode.FirstPerson)))
+                (isCameraOrientationActive ||
+                 (isCameraRelativeMode && activeCamera->ZoomMode != CameraZoomMode.FirstPerson)))
                 refDir = activeCamera->DirH + MathF.PI;
 
             float relH = NormalizeAngle(dirH - refDir);
