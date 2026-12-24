@@ -32,6 +32,7 @@ internal sealed class NavmeshIpc : Ipc
     public Version? Version => Current.Version;
     public override bool IsReady() => Current.IsReady();
     public bool IsPathRunning => Current.IsPathRunning;
+    public bool LastPathfindWasPartial => Current.LastPathfindWasPartial;
     public bool IsSimpleMovePathfindInProgress => Current.IsSimpleMovePathfindInProgress;
     public void Stop() => Current.Stop();
 
@@ -61,6 +62,7 @@ internal sealed class NavmeshIpc : Ipc
     string InternalName { get; }
     Version? Version { get; }
     bool IsPathRunning { get; }
+    bool LastPathfindWasPartial { get; }
     bool IsSimpleMovePathfindInProgress { get; }
     Version? GetVersion();
     bool IsReady();
@@ -111,6 +113,8 @@ internal sealed class NavmeshIpc : Ipc
     }
 
     public bool IsPathRunning => IpcInvoke.SafeFunc(() => _pathIsRunning.InvokeFunc(), fallback: false);
+
+    public bool LastPathfindWasPartial => false;
 
     public bool IsSimpleMovePathfindInProgress =>
         IpcInvoke.SafeFunc(() => _simpleMovePathfindInProgress.InvokeFunc(), fallback: false);
@@ -238,6 +242,8 @@ internal sealed class NavmeshIpc : Ipc
     public override bool IsReady() =>
         IpcInvoke.SafeFunc(() => GetVersion() != null && _isNavReady.InvokeFunc(), fallback: false);
 
+    public bool LastPathfindWasPartial { get; private set; }
+
     public bool IsPathRunning
     {
         get
@@ -270,6 +276,7 @@ internal sealed class NavmeshIpc : Ipc
     public async Task<List<Vector3>> Pathfind(Vector3 localPlayerPosition, Vector3 targetPosition, bool fly,
         CancellationToken cancellationToken)
     {
+        LastPathfindWasPartial = false;
         CancelReadyPlan();
         ulong planId = 0;
         bool readyForExecution = false;
@@ -304,6 +311,7 @@ internal sealed class NavmeshIpc : Ipc
                             _readyPlanId = planId;
                             _readyWaypoints = waypoints;
                         }
+                        LastPathfindWasPartial = replannedPartialEndpoint;
                         readyForExecution = true;
                         return [localPlayerPosition, .. waypoints];
                     case PlanFailed:
