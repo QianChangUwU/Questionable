@@ -21,6 +21,8 @@ internal sealed class AeAssistModule
 
     private bool _active;
     private bool _isV4;
+    private bool _suppressedForTravel;
+    private bool _targetSelectorDisabledForQuesting;
 
     public bool CanHandleFight(CombatController.CombatData combatData)
     {
@@ -52,12 +54,11 @@ internal sealed class AeAssistModule
 
         if (_isV4)
         {
-            // "/ae start" makes sure the rotation is enabled (not paused/stopped); "/ae target on" enables AE's
-            // auto target selection so enemies that aggro us are picked up. AEAssist 4 has no command for its
-            // "proactive attack" option (out-of-combat pulling), that has to be enabled in AEAssist's own settings.
+            // "/ae start" makes sure the rotation is enabled (not paused/stopped). Target selection is done by QST
+            // itself (CombatController picks the enemies to fight); AE's own target selector is disabled while
+            // questing, see DisableTargetSelectorWhileQuesting().
             logger.LogInformation("Starting combat with AE Assist 4");
             chatFunctions.ExecuteCommand("/ae start");
-            chatFunctions.ExecuteCommand("/ae target on");
             _active = true;
             return true;
         }
@@ -97,6 +98,58 @@ internal sealed class AeAssistModule
     }
 
     public bool CanAttack(IBattleNpc target) => true;
+
+    /// <summary>
+    ///     Stops AE Assist's rotation while we're still travelling to the destination in combat - its casts root us
+    ///     (stalling the movement) and pull us into fights before we've reached the quest target.
+    /// </summary>
+    public void SuppressWhileTravelling()
+    {
+        if (_suppressedForTravel ||
+            configuration.General.CombatModule != ECombatModule.AeAssist ||
+            !IsLoaded(AeAssist4InternalName))
+            return;
+
+        logger.LogInformation("Travelling in combat, stopping AE Assist rotation until we reach the destination");
+        chatFunctions.ExecuteCommand("/ae stop");
+        _suppressedForTravel = true;
+    }
+
+    public void ResumeAfterTravelling()
+    {
+        if (!_suppressedForTravel)
+            return;
+
+        logger.LogInformation("Resuming AE Assist rotation");
+        chatFunctions.ExecuteCommand("/ae start");
+        _suppressedForTravel = false;
+    }
+
+    /// <summary>
+    ///     Turns off AE Assist's auto target selection while quest automation is running - QST controls the target
+    ///     itself (quest objects / the enemies attacking us), AE's selector would keep switching it around.
+    /// </summary>
+    public void DisableTargetSelectorWhileQuesting()
+    {
+        if (_targetSelectorDisabledForQuesting ||
+            configuration.General.CombatModule != ECombatModule.AeAssist ||
+            !IsLoaded(AeAssist4InternalName))
+            return;
+
+        logger.LogInformation("Disabling AE Assist auto target selection while questing");
+        chatFunctions.ExecuteCommand("/ae target off");
+        _targetSelectorDisabledForQuesting = true;
+    }
+
+    public void RestoreTargetSelectorAfterQuesting()
+    {
+        if (!_targetSelectorDisabledForQuesting)
+            return;
+
+        logger.LogInformation("Restoring AE Assist auto target selection");
+        chatFunctions.ExecuteCommand("/ae target on");
+        _targetSelectorDisabledForQuesting = false;
+    }
 
     private bool IsLoaded(string internalName)
         => pluginInterface.InstalledPlugins.Any(x => x.InternalName == internalName && x.IsLoaded);

@@ -130,6 +130,7 @@ internal static class Interact
         ICondition condition,
         IObjectTable objectTable,
         ClassJobUtils classJobUtils,
+        QuestController questController,
         //DalamudInitializer dalamudInitializer,
         ILogger<DoInteract> logger)
         : TaskExecutor<Task>, IConditionChangeAware
@@ -247,6 +248,17 @@ internal static class Interact
                     delayedFinalCheck = true;
                     return ETaskResult.StillRunning;
                 }
+            }
+
+            // While in combat the game rejects interactions, and forcing the target onto the quest object would
+            // leave the target on the NPC while the enemies keep hitting us (and the interaction would be
+            // treated as completed without ever happening). Resolve the fight first; the interrupted step is
+            // re-queued afterwards and the interaction is retried once we're out of combat.
+            if (condition[ConditionFlag.InCombat] && EzThrottler.Throttle("InteractInCombatInterrupt", 1000))
+            {
+                logger.LogInformation("In combat before interacting with {DataId}, resolving combat first", Task.DataId);
+                questController.InterruptQueueWithCombat();
+                return ETaskResult.StillRunning;
             }
 
             IGameObject? gameObject = gameFunctions.FindObjectByDataId(Task.DataId);

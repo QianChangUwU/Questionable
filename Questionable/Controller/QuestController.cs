@@ -12,6 +12,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Questionable.Controller.CombatModules;
 using Questionable.Controller.Steps.Interactions;
+using Questionable.Controller.Steps.Movement;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Common;
 using Questionable.Model.Questing;
@@ -68,6 +69,9 @@ internal sealed class QuestController : MiniTaskController<QuestController>
     /// <summary>Player must move at least this many world-units for the auto-refresh "progress" check to fire.</summary>
     private const float AutoRefreshProgressMoveThreshold = 0.5f;
 
+    /// <summary>Extra distance beyond the stop distance within which we still consider ourselves "at the destination" when mounted in combat.</summary>
+    private const float CombatDismountMargin = 3f;
+
     /// <summary>Consecutive deaths on the same quest step before death handling gives up and stops.</summary>
     private const int MaxConsecutiveDeaths = 5;
 
@@ -88,6 +92,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
     private readonly ILogger<QuestController> _logger;
     private readonly MovementController _movementController;
     private readonly IObjectTable _objectTable;
+    private readonly AeAssistModule? _aeAssistModule;
 
     private readonly Lock _progressLock = new();
     private readonly QuestData _questData;
@@ -166,9 +171,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         ICommandManager commandManager,
         SinglePlayerDutyConfigComponent singlePlayerDutyConfigComponent,
         StopConditionComponent stopConditionComponent,
-        AlliedSocietyQuestFunctions alliedSocietyQuestFunctions)
+        AlliedSocietyQuestFunctions alliedSocietyQuestFunctions,
+        IEnumerable<ICombatModule> combatModules)
         : base(chatGui, condition, serviceProvider, interruptHandler, dataManager, logger)
     {
+        _aeAssistModule = combatModules.OfType<AeAssistModule>().FirstOrDefault();
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
@@ -321,6 +328,31 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         _lastAutoRefresh = DateTime.Now;
     }
 
+    /// <summary>
+    ///     Whether we've arrived at (or are not travelling to) the current step's destination. While still on the
+    ///     way there we keep the mount and prioritize reaching the quest target instead of stopping to fight.
+    /// </summary>
+    protected override bool IsNearCurrentDestination()
+    {
+        ITask? currentTask = _taskQueue.CurrentTaskExecutor?.CurrentTask;
+        if (currentTask == null)
+            return false;
+
+        if (currentTask is not MoveTask moveTask)
+            return true;
+
+        Vector3? playerPosition = _objectTable[0]?.Position;
+        if (playerPosition == null)
+            return false;
+
+        float stopDistance = moveTask.StopDistance ?? QuestStep.DefaultStopDistance;
+        return Vector3.Distance(playerPosition.Value, moveTask.Destination) <= stopDistance + CombatDismountMargin;
+    }
+
+    /// <summary>True while we're still on our way to the current MoveTo destination (i.e. not near it yet).</summary>
+    private bool IsTravellingToDestination()
+        => _taskQueue.CurrentTaskExecutor?.CurrentTask is MoveTask && !IsNearCurrentDestination();
+
     public void Update()
     {
         unsafe
@@ -378,16 +410,36 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         }
 
         // Overworld enemies do not dismount us when they hit; dismount so we can fight back (a mounted player
-        // cannot use actions). Special quest mounts (magitek armor) are excluded.
+        // cannot use actions). Only once we've reached the current destination and are about to interact there -
+        // while still travelling we keep riding and reach the quest target first. Special quest mounts (magitek
+        // armor) are excluded.
         if (IsRunning &&
             _condition[ConditionFlag.Mounted] &&
             _condition[ConditionFlag.InCombat] &&
             GameFunctions.GetMountId() is not (Mount128Module.MountId or Mount147Module.MountId) &&
+            IsNearCurrentDestination() &&
+            _taskQueue.CurrentTaskExecutor?.ShouldInterruptOnDamage() == true &&
             EzThrottler.Throttle("DismountInCombat", 1000))
         {
             _logger.LogInformation("In combat while mounted, dismounting to fight back");
             _gameFunctions.Unmount();
         }
+
+        // Target selection belongs to QST while questing (quest objects / enemies attacking us); AE Assist's own
+        // auto target selection would keep switching the target, so turn it off during automation and restore it
+        // once we've stopped.
+        if (IsRunning || AutomationType != EAutomationType.Manual)
+            _aeAssistModule?.DisableTargetSelectorWhileQuesting();
+        else
+            _aeAssistModule?.RestoreTargetSelectorAfterQuesting();
+
+        // While still on the way to the current destination we do not clear mobs for any reason; AE Assist's
+        // rotation would keep rooting us on foot (stalling the movement) and pull us into fights. Stop it until
+        // we've arrived, then it is resumed and combat can be resolved at the destination.
+        if (IsRunning && _condition[ConditionFlag.InCombat] && IsTravellingToDestination())
+            _aeAssistModule?.SuppressWhileTravelling();
+        else
+            _aeAssistModule?.ResumeAfterTravelling();
 
         // check level stop condition
         // stops immediately instead of quest stop after completion of quest

@@ -181,10 +181,16 @@ internal abstract class MiniTaskController<T> : IDisposable
 
     public virtual IList<string> GetRemainingTaskNames() => _taskQueue.RemainingTasks.Select(x => x.ToString() ?? "?").ToList();
 
+    /// <summary>
+    ///     Whether we're close enough to the current destination to resolve combat here. While still on the way
+    ///     there we never stop to clear mobs - reaching the destination has priority.
+    /// </summary>
+    protected virtual bool IsNearCurrentDestination() => true;
+
     public void InterruptQueueWithCombat()
     {
         _logger.LogWarning("Interrupted, attempting to resolve (if in combat)");
-        if (_condition[ConditionFlag.InCombat])
+        if (_condition[ConditionFlag.InCombat] && IsNearCurrentDestination())
         {
             List<ITask> tasks = [];
             if (_condition[ConditionFlag.Mounted])
@@ -200,7 +206,12 @@ internal abstract class MiniTaskController<T> : IDisposable
             _taskQueue.InterruptWith(tasks);
         }
         else
+        {
+            if (_condition[ConditionFlag.InCombat])
+                _logger.LogInformation("Not at the destination yet, continuing without clearing combat");
+
             _taskQueue.InterruptWith([new WaitAtEnd.WaitDelay()]);
+        }
 
         LogTasksAfterInterruption();
     }
