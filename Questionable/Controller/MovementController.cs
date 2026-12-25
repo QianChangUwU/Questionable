@@ -82,6 +82,7 @@ internal sealed class MovementController
     }
 
     public bool IsPathfinding => _pathfindTask is { IsCompleted: false };
+    public string NavmeshPluginName => navmeshIpc.InternalName;
     public DestinationData? Destination { get; set; }
     public DateTime MovementStartedAt { get; private set; } = DateTime.Now;
     public int BuiltNavmeshPercent => navmeshIpc.GetBuildProgress();
@@ -100,6 +101,16 @@ internal sealed class MovementController
         if (_directMovement.HasFailed)
         {
             string failureReason = _directMovement.FailureReason ?? "Direct movement failed";
+            if (Destination?.TolerateDirectMovementFailure == true)
+            {
+                // Jump() only uses direct movement to get closer to the jump destination; the jump action itself
+                // is what matters, so getting stuck here should not abort the whole quest.
+                logger.LogWarning("Direct movement ended without reaching {Destination}: {Reason}; continuing",
+                    Destination.Position, failureReason);
+                Stop();
+                return;
+            }
+
             logger.LogWarning("Direct movement failed: {Reason}", failureReason);
             Stop();
             throw new PathfindingFailedException(failureReason);
@@ -140,7 +151,8 @@ internal sealed class MovementController
                 {
                     if (!Destination.IsFlying && condition[ConditionFlag.InFlight])
                     {
-                        chatGui.Print(_L("vnavmesh was not able to find a path. Attempting to land, then trying again."),
+                        chatGui.Print(_LF("{0} was not able to find a path. Attempting to land, then trying again.",
+                            navmeshIpc.InternalName),
                             CommandHandler.MessageTag, CommandHandler.TagColor);
                         _previousDestinationData = Destination;
                         _landAndRetryTimeout = DateTime.Now.AddSeconds(10);
@@ -402,7 +414,10 @@ internal sealed class MovementController
             options.StopDistance ?? (QuestStep.DefaultStopDistance - 0.2f),
             options.Fly, options.Sprint,
             options.VerticalStopDistance ?? DefaultVerticalInteractionDistance,
-            options.Land, useNavmesh);
+            options.Land, useNavmesh)
+        {
+            TolerateDirectMovementFailure = options.TolerateDirectMovementFailure,
+        };
         MovementStartedAt = DateTime.MaxValue;
     }
 
@@ -623,6 +638,7 @@ internal sealed class MovementController
         public int NavmeshCalculations { get; set; }
         public List<Vector3> PartialRoute { get; } = [];
         public LastWaypointData? LastWaypoint { get; set; }
+        public bool TolerateDirectMovementFailure { get; init; }
 
         public bool ShouldRecalculateNavmesh() => NavmeshCalculations < 10;
     }
@@ -644,6 +660,7 @@ internal sealed class MovementController
         public float? StopDistance { get; init; }
         public float? VerticalStopDistance { get; init; }
         public bool Land { get; init; }
+        public bool TolerateDirectMovementFailure { get; init; }
         public static NavigationOptions FromDestinationData(DestinationData destData) =>
             new()
             {
@@ -651,7 +668,8 @@ internal sealed class MovementController
                 Sprint = destData.CanSprint,
                 StopDistance = destData.StopDistance,
                 VerticalStopDistance = destData.VerticalStopDistance,
-                Land = destData.Land
+                Land = destData.Land,
+                TolerateDirectMovementFailure = destData.TolerateDirectMovementFailure
             };
     }
 
