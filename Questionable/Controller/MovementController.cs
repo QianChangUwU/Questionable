@@ -111,6 +111,18 @@ internal sealed class MovementController
                 return;
             }
 
+            if (Destination is { FallbackWaypoints: { Count: > 0 } fallbackWaypoints })
+            {
+                Vector3 destinationPosition = Destination.Position;
+                logger.LogWarning(
+                    "Direct movement failed: {Reason}; trying fallback route with {Count} waypoints to {Destination}",
+                    failureReason, fallbackWaypoints.Count, destinationPosition);
+                Destination = Destination with { FallbackWaypoints = null };
+                StartDirectMovement([.. fallbackWaypoints, destinationPosition], Destination.IsFlying,
+                    GetFinalTolerance(Destination), TimeSpan.FromSeconds(30));
+                return;
+            }
+
             logger.LogWarning("Direct movement failed: {Reason}", failureReason);
             Stop();
             throw new PathfindingFailedException(failureReason);
@@ -417,6 +429,7 @@ internal sealed class MovementController
             options.Land, useNavmesh)
         {
             TolerateDirectMovementFailure = options.TolerateDirectMovementFailure,
+            FallbackWaypoints = options.FallbackWaypoints,
         };
         MovementStartedAt = DateTime.MaxValue;
     }
@@ -639,6 +652,7 @@ internal sealed class MovementController
         public List<Vector3> PartialRoute { get; } = [];
         public LastWaypointData? LastWaypoint { get; set; }
         public bool TolerateDirectMovementFailure { get; init; }
+        public IReadOnlyList<Vector3>? FallbackWaypoints { get; init; }
 
         public bool ShouldRecalculateNavmesh() => NavmeshCalculations < 10;
     }
@@ -661,6 +675,7 @@ internal sealed class MovementController
         public float? VerticalStopDistance { get; init; }
         public bool Land { get; init; }
         public bool TolerateDirectMovementFailure { get; init; }
+        public IReadOnlyList<Vector3>? FallbackWaypoints { get; init; }
         public static NavigationOptions FromDestinationData(DestinationData destData) =>
             new()
             {
@@ -669,7 +684,8 @@ internal sealed class MovementController
                 StopDistance = destData.StopDistance,
                 VerticalStopDistance = destData.VerticalStopDistance,
                 Land = destData.Land,
-                TolerateDirectMovementFailure = destData.TolerateDirectMovementFailure
+                TolerateDirectMovementFailure = destData.TolerateDirectMovementFailure,
+                FallbackWaypoints = destData.FallbackWaypoints
             };
     }
 
@@ -717,6 +733,7 @@ internal sealed class MovementController
 
         private readonly IObjectTable _objectTable;
         private readonly ICondition _condition;
+        private bool _legacyMoveMode;
         private readonly List<Vector3> _waypoints = [];
 
         [Signature("E8 ?? ?? ?? ?? 84 C0 75 10 38 43 3C")]
@@ -745,8 +762,12 @@ internal sealed class MovementController
         {
             _objectTable = objectTable;
             _condition = condition;
+            RefreshMoveMode();
             gameInteropProvider.InitializeFromAttributes(this);
         }
+
+        private void RefreshMoveMode() =>
+            _legacyMoveMode = Svc.GameConfig.UiControl.TryGetUInt("MoveMode", out uint moveMode) && moveMode == 1;
 
         public bool IsActive { get; private set; }
         public bool HasFailed { get; private set; }
@@ -794,6 +815,7 @@ internal sealed class MovementController
             _lastProgressAtUtc = now;
             _nextStuckJumpAtUtc = now;
             _deadlineUtc = now.Add(timeout);
+            RefreshMoveMode();
 
             IsActive = true;
             Enabled = true;
@@ -927,11 +949,9 @@ internal sealed class MovementController
             float refDir = player.Rotation;
             CameraManager* cameraManager = CameraManager.Instance();
             Camera* activeCamera = cameraManager != null ? cameraManager->GetActiveCamera() : null;
-            bool isCameraOrientationActive = *(byte*)((byte*)self + 0x3F) != 0;
-            bool isCameraRelativeMode = *(byte*)((byte*)self + 0x3E) != 0;
-            if (activeCamera != null &&
-                (isCameraOrientationActive ||
-                 (isCameraRelativeMode && activeCamera->ZoomMode != CameraZoomMode.FirstPerson)))
+            bool useCameraReference = activeCamera != null &&
+                (!_legacyMoveMode || activeCamera->ZoomMode != CameraZoomMode.FirstPerson);
+            if (useCameraReference)
                 refDir = activeCamera->DirH + MathF.PI;
 
             float relH = NormalizeAngle(dirH - refDir);

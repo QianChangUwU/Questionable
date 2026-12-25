@@ -108,6 +108,7 @@ internal sealed class MoveExecutor
             StopDistance = Task.StopDistance,
             VerticalStopDistance = Task.IgnoreDistanceToObject ? float.MaxValue : null,
             Land = Task.Land,
+            FallbackWaypoints = Task.FallbackWaypoints,
         };
         if (!Task.DisableNavmesh)
             _startAction = () => _movementController.NavigateTo(EMovementType.Quest, Task.DataId, _destination, options);
