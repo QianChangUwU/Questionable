@@ -38,6 +38,8 @@ internal sealed class MovementController
     private const int MaxPartialFollowupAttempts = 4;
     private const float PartialFollowupTimeoutSeconds = 20f;
     private const float DirectShortRangeMaxDistance = 12f;
+    private const float DirectDropDownMaxDistance = 120f;
+    private const int MaxDropDownAttempts = 3;
 
     private CancellationTokenSource? _cancellationTokenSource;
     private Task<List<Vector3>>? _pathfindTask;
@@ -48,6 +50,8 @@ internal sealed class MovementController
     private int _partialFollowupAttempts;
     private DateTime _partialFollowupDeadline;
     private bool _directFallbackUsed;
+    private bool _dropDownFallbackActive;
+    private int _dropDownAttempts;
     public ICommandManager CommandManager { get; } = commandManager;
 
     public bool IsNavmeshReady
@@ -101,6 +105,19 @@ internal sealed class MovementController
         if (_directMovement.HasFailed)
         {
             string failureReason = _directMovement.FailureReason ?? "Direct movement failed";
+            if (_dropDownFallbackActive && Destination != null && !Destination.IsFlying)
+            {
+                // We walked towards a lower destination to drop off a ledge that the navmesh does not connect.
+                // If we did not make it (blocked / timed out), try pathfinding again from wherever we ended up.
+                _dropDownFallbackActive = false;
+                logger.LogInformation(
+                    "Walking towards the lower destination did not reach it ({Reason}); retrying pathfinding from the current position",
+                    failureReason);
+                _directMovement.Stop();
+                NavigateTo(Destination);
+                return;
+            }
+
             if (Destination?.TolerateDirectMovementFailure == true)
             {
                 // Jump() only uses direct movement to get closer to the jump destination; the jump action itself
@@ -127,6 +144,9 @@ internal sealed class MovementController
             Stop();
             throw new PathfindingFailedException(failureReason);
         }
+
+        if (_dropDownFallbackActive && !_directMovement.IsActive)
+            _dropDownFallbackActive = false;
 
         if (_directMovement.UserInterrupted)
         {
@@ -188,11 +208,32 @@ internal sealed class MovementController
                         return;
                     }
 
+                    // The destination can be on a different height layer (e.g. a target circle below a cliff that is
+                    // only reachable by jumping up, so the navmesh does not connect the two). Navex then finds no
+                    // route at all. Walk directly towards the lower destination so we drop down, then pathfind again.
+                    if (navmeshIpc.InternalName == "Navex" && !Destination.IsFlying && fallbackPlayerPos != null &&
+                        fallbackPlayerPos.Value.Y - Destination.Position.Y > Destination.VerticalStopDistance &&
+                        fallbackPlayerPos.Value.DistanceTo_XZ(Destination.Position) <= DirectDropDownMaxDistance &&
+                        _dropDownAttempts < MaxDropDownAttempts)
+                    {
+                        _dropDownAttempts++;
+                        _dropDownFallbackActive = true;
+                        logger.LogInformation(
+                            "No navmesh path to lower destination {Destination} ({Height:F1} yalms below); walking towards it to drop down (attempt {Attempt}/{Max})",
+                            Destination.Position, fallbackPlayerPos.Value.Y - Destination.Position.Y,
+                            _dropDownAttempts, MaxDropDownAttempts);
+                        ResetPathfinding();
+                        StartDirectMovement([Destination.Position], fly: false, GetFinalTolerance(Destination),
+                            TimeSpan.FromSeconds(15));
+                        return;
+                    }
+
                     Stop();
                     throw new PathfindingFailedException("Pathfinding complete, got 0 points");
                 }
 
                 List<Vector3> navPoints = pathfindResult.Skip(1).ToList();
+                _dropDownAttempts = 0;
                 Vector3 start = objectTable[0]?.Position ?? navPoints[0];
                 if (Destination.IsFlying && !condition[ConditionFlag.InFlight] && condition[ConditionFlag.Mounted])
                 {
@@ -415,6 +456,9 @@ internal sealed class MovementController
         _partialInProgress = false;
         _partialFollowupAttempts = 0;
         _directFallbackUsed = false;
+        _dropDownFallbackActive = false;
+        if (Destination == null || Vector3.Distance(Destination.Position, to) > 0.5f)
+            _dropDownAttempts = 0;
 
         if (InputManager.IsAutoRunning())
         {
@@ -623,6 +667,8 @@ internal sealed class MovementController
     {
         _directMovement.Stop();
         _partialInProgress = false;
+        _dropDownFallbackActive = false;
+        _dropDownAttempts = 0;
         navmeshIpc.Stop();
         ResetPathfinding();
         Destination = null;
