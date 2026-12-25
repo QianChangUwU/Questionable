@@ -7,6 +7,7 @@ using Dalamud.Game.Text.SeStringHandling;
 using ECommons.ExcelServices;
 using ECommons.GameFunctions;
 using ECommons.UIHelpers.AddonMasterImplementations;
+using Questionable.External;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -93,6 +94,7 @@ internal sealed class QuestController : MiniTaskController<QuestController>
     private readonly MovementController _movementController;
     private readonly IObjectTable _objectTable;
     private readonly AeAssistModule? _aeAssistModule;
+    private readonly BossModIpc _bossModIpc;
 
     private readonly Lock _progressLock = new();
     private readonly QuestData _questData;
@@ -172,10 +174,12 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         SinglePlayerDutyConfigComponent singlePlayerDutyConfigComponent,
         StopConditionComponent stopConditionComponent,
         AlliedSocietyQuestFunctions alliedSocietyQuestFunctions,
-        IEnumerable<ICombatModule> combatModules)
+        IEnumerable<ICombatModule> combatModules,
+        BossModIpc bossModIpc)
         : base(chatGui, condition, serviceProvider, interruptHandler, dataManager, logger)
     {
         _aeAssistModule = combatModules.OfType<AeAssistModule>().FirstOrDefault();
+        _bossModIpc = bossModIpc;
         _clientState = clientState;
         _objectTable = objectTable;
         _gameFunctions = gameFunctions;
@@ -427,11 +431,18 @@ internal sealed class QuestController : MiniTaskController<QuestController>
 
         // Target selection belongs to QST while questing (quest objects / enemies attacking us); AE Assist's own
         // auto target selection would keep switching the target, so turn it off during automation and restore it
-        // once we've stopped.
+        // once we've stopped. BossMod's AI is disabled outside of duties (it would pick overworld mobs and walk
+        // towards them) and enabled again inside duty instances for mechanic dodging.
         if (IsRunning || AutomationType != EAutomationType.Manual)
+        {
             _aeAssistModule?.DisableTargetSelectorWhileQuesting();
+            _bossModIpc.UpdateAiForQuesting(_clientState.TerritoryType);
+        }
         else
+        {
             _aeAssistModule?.RestoreTargetSelectorAfterQuesting();
+            _bossModIpc.RestoreAiAfterQuesting();
+        }
 
         // While still on the way to the current destination we do not clear mobs for any reason; AE Assist's
         // rotation would keep rooting us on foot (stalling the movement) and pull us into fights. Stop it until

@@ -10,7 +10,8 @@ internal sealed class BossModIpc
     IDalamudPluginInterface pluginInterface,
     Configuration configuration,
     TerritoryData territoryData,
-    ICommandManager commandManager) : Ipc
+    ICommandManager commandManager,
+    ILogger<BossModIpc> logger) : Ipc
 {
     public override string InternalName => PluginName;
     public override Version? GetVersion() => IPCSubscriber.Version(InternalName);
@@ -47,6 +48,7 @@ internal sealed class BossModIpc
     private bool _soloDutyZoneConfigured;
     private bool _enableQuestBattlesOverridden;
     private bool _bossmodRebornDetected;
+    private bool? _aiToggledByQuesting;
 
     public bool IsSupported() => IpcInvoke.SafeFunc(() => _getPreset.HasFunction, fallback: false);
     public bool BossModRebornDetected()
@@ -134,6 +136,46 @@ internal sealed class BossModIpc
         commandManager.ProcessCommand("/vbmai off");
         ReleaseSoloDutyZone();
         ClearActivePresets();
+    }
+
+    /// <summary>
+    ///     Keeps BossMod's AI out of the way while questing outside of duties (it would pick overworld mobs and
+    ///     walk towards them instead of following the quest path). Inside a duty instance the AI is enabled again
+    ///     as its mechanic dodging is needed there.
+    /// </summary>
+    public void UpdateAiForQuesting(uint territoryId)
+    {
+        if (!IsSupported())
+            return;
+
+        if (territoryData.IsDutyInstance(territoryId))
+        {
+            if (_aiToggledByQuesting != false)
+                return;
+
+            logger.LogInformation("Questing inside a duty instance, enabling BossMod AI");
+            commandManager.ProcessCommand("/vbmai on");
+            _aiToggledByQuesting = true;
+        }
+        else
+        {
+            if (_aiToggledByQuesting == false)
+                return;
+
+            logger.LogInformation("Questing outside of duties, disabling BossMod AI");
+            commandManager.ProcessCommand("/vbmai off");
+            _aiToggledByQuesting = false;
+        }
+    }
+
+    public void RestoreAiAfterQuesting()
+    {
+        if (_aiToggledByQuesting != false)
+            return;
+
+        logger.LogInformation("Restoring BossMod AI after questing");
+        commandManager.ProcessCommand("/vbmai on");
+        _aiToggledByQuesting = null;
     }
 
     public void ClearObstacleMaps() => commandManager.ProcessCommand("/vbm clear-maps");
