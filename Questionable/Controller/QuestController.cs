@@ -10,6 +10,7 @@ using ECommons.UIHelpers.AddonMasterImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Questionable.Controller.CombatModules;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Common;
@@ -374,6 +375,18 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         {
             if (!_taskQueue.AllTasksComplete)
                 StopAllDueToConditionFailed("ESC pressed");
+        }
+
+        // Overworld enemies do not dismount us when they hit; dismount so we can fight back (a mounted player
+        // cannot use actions). Special quest mounts (magitek armor) are excluded.
+        if (IsRunning &&
+            _condition[ConditionFlag.Mounted] &&
+            _condition[ConditionFlag.InCombat] &&
+            GameFunctions.GetMountId() is not (Mount128Module.MountId or Mount147Module.MountId) &&
+            EzThrottler.Throttle("DismountInCombat", 1000))
+        {
+            _logger.LogInformation("In combat while mounted, dismounting to fight back");
+            _gameFunctions.Unmount();
         }
 
         // check level stop condition
