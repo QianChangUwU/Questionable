@@ -196,7 +196,7 @@ internal sealed class QuestWindow : LWindow, IPersistableWindowConfig
 #endif
             string notice = "";
             if (_bossModIpc.BossModRebornDetected())
-                notice = _L("Questionable is not compatible with BossMod Reborn!");
+                notice = _L("BossMod Reborn is not supported for solo duties. Please switch to BossMod.");
             if (notice.Length != 0)
             {
                 ImGui.TextColored(QstTheme.Danger, _L("Notice"));

@@ -42,15 +42,21 @@ internal static class AetherCurrent
         GameFunctions gameFunctions,
         ILogger<DoAttune> logger) : TaskExecutor<Attune>
     {
+        /// <summary>
+        ///     Attuning takes ~5s, so the next attempt is only made after this delay to never interfere with an
+        ///     attunement that is still in progress.
+        /// </summary>
+        private static readonly TimeSpan RetryInterval = TimeSpan.FromSeconds(6);
+
+        private DateTime _nextAttemptAt = DateTime.MinValue;
+
         protected override bool Start()
         {
             if (!gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
             {
                 logger.LogInformation("Attuning to aether current {AetherCurrentId} / {DataId}", Task.AetherCurrentId,
                     Task.DataId);
-                ProgressContext =
-                    InteractionProgressContext.FromActionUseOrDefault(() =>
-                        gameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj));
+                TryInteract();
                 return true;
             }
 
@@ -62,11 +68,30 @@ internal static class AetherCurrent
 
         public override ETaskResult Update()
         {
-            return gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId)
-                ? ETaskResult.TaskComplete
-                : ETaskResult.StillRunning;
+            if (gameFunctions.IsAetherCurrentUnlocked(Task.AetherCurrentId))
+                return ETaskResult.TaskComplete;
+
+            // The interaction right after arriving can be rejected by the game (e.g. still in motion or the
+            // recorded position overshoots), which previously left the step waiting forever because the
+            // interaction was only ever triggered once in Start.
+            if (DateTime.Now >= _nextAttemptAt)
+            {
+                logger.LogInformation("Aether current {AetherCurrentId} not attuned yet, trying interaction again",
+                    Task.AetherCurrentId);
+                TryInteract();
+            }
+
+            return ETaskResult.StillRunning;
         }
 
         public override bool ShouldInterruptOnDamage() => true;
+
+        private void TryInteract()
+        {
+            ProgressContext =
+                InteractionProgressContext.FromActionUseOrDefault(() =>
+                    gameFunctions.InteractWith(Task.DataId, ObjectKind.EventObj));
+            _nextAttemptAt = DateTime.Now + RetryInterval;
+        }
     }
 }

@@ -5290,12 +5290,25 @@
   <Entry>
     <!-- Found in: Controller\MovementController.cs -->
     <!-- Found in: ../Questionable/Controller/MovementController.cs -->
-    <Key>vnavmesh was not able to find a path. Attempting to land, then trying again.</Key>
-    <Value lang="en">vnavmesh was not able to find a path. Attempting to land, then trying again.</Value>
-    <Value lang="ja-jp">vnavmeshが経路を見つけられませんでした。着地を試みてから再試行します。</Value>
-    <Value lang="zh-cn">vnavmesh 无法找到路径。准备着陆后重试尝试。</Value>
-    <Value lang="zh-tw">vnavmesh 無法找到路徑。準備著陸後重試嘗試。</Value>
-    <!--<Value lang="ko">vnavmesh가 경로를 찾을 수 없습니다. 착지한 후 다시 시도합니다.</Value>-->
+    <Key>{0} was not able to find a path. Attempting to land, then trying again.</Key>
+    <Value lang="en">{0} was not able to find a path. Attempting to land, then trying again.</Value>
+    <Value lang="ja-jp">{0}が経路を見つけられませんでした。着地を試みてから再試行します。</Value>
+    <Value lang="zh-cn">{0} 无法找到路径。准备着陆后重试尝试。</Value>
+    <Value lang="zh-tw">{0} 無法找到路徑。準備著陸後重試嘗試。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: DalamudInitializer.cs -->
+    <Key>{0} was not able to find a path. This may be due to the 'Disable flying' setting in QST config &gt; Advanced. Please uncheck this if you expected this to run fine.</Key>
+    <Value lang="en">{0} was not able to find a path. This may be due to the 'Disable flying' setting in QST config &gt; Advanced. Please uncheck this if you expected this to run fine.</Value>
+    <Value lang="zh-cn">{0} 无法找到路径。这可能是由于 QST 设置 &gt; 高级 中的“禁用飞行”选项导致的。如果你希望此步骤正常运行，请取消勾选该选项。</Value>
+    <Value lang="zh-tw">{0} 無法找到路徑。這可能是由於 QST 設定 &gt; 進階 中的「停用飛行」選項所導致。若你希望此步驟正常執行，請取消勾選該選項。</Value>
+  </Entry>
+  <Entry>
+    <!-- Found in: DalamudInitializer.cs -->
+    <Key>{0} was not able to find a path! Please report this to Questionable developers.</Key>
+    <Value lang="en">{0} was not able to find a path! Please report this to Questionable developers.</Value>
+    <Value lang="zh-cn">{0} 无法找到路径！请将此问题报告给 Questionable 开发者。</Value>
+    <Value lang="zh-tw">{0} 無法找到路徑！請將此問題回報給 Questionable 開發者。</Value>
   </Entry>
   <Entry>
     <!-- Found in: Model/EExpansionVersion.cs -->
@@ -6512,12 +6525,13 @@
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/QuestWindow.cs -->
-    <Key>Questionable is not compatible with BossMod Reborn!</Key>
-    <Value lang="en">Questionable is not compatible with BossMod Reborn!</Value>
-    <Value lang="ja-jp">QuestionableはBossMod Rebornと互換性がありません！</Value>
-    <Value lang="zh-cn">Questionable 与 BossMod Reborn 不兼容！</Value>
-    <Value lang="zh-tw">Questionable 與 BossMod Reborn 不相容！</Value>
-    <Value lang="ko">Questionable은 BossMod Reborn과 호환되지 않습니다!</Value>
+    <!-- Found in: ../Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs -->
+    <Key>BossMod Reborn is not supported for solo duties. Please switch to BossMod.</Key>
+    <Value lang="en">BossMod Reborn is not supported for solo duties. Please switch to BossMod.</Value>
+    <Value lang="ja-jp">BossMod Rebornはソロコンテンツに対応していません。BossModをご利用ください。</Value>
+    <Value lang="zh-cn">BossMod Reborn 不支持单人副本，请改用 BossMod。</Value>
+    <Value lang="zh-tw">BossMod Reborn 不支援單人副本，請改用 BossMod。</Value>
+    <Value lang="ko">BossMod Reborn은 솔로 던전을 지원하지 않습니다. BossMod를 사용해 주세요.</Value>
   </Entry>
   <Entry>
     <!-- Found in: ../Questionable/Windows/ConfigComponents/GeneralConfigComponent.cs -->
@@ -6527,15 +6541,6 @@
     <Value lang="zh-cn">Stylist 未安装。</Value>
     <Value lang="zh-tw">Stylist 未安裝。</Value>
     <Value lang="ko">Stylist가 설치되어 있지 않습니다.</Value>
-  </Entry>
-  <Entry>
-    <!-- Found in: ../Questionable/Windows/ConfigComponents/SinglePlayerDutyConfigComponent.cs -->
-    <Key>BossMod forks (such as Reborn) are NOT COMPATIBLE with Questionable.</Key>
-    <Value lang="en">BossMod forks (such as Reborn) are NOT COMPATIBLE with Questionable.</Value>
-    <Value lang="ja-jp">BossModのフォーク（Rebornなど）はQuestionableと互換性がありません。</Value>
-    <Value lang="zh-cn">BossMod 分支版本（如 Reborn）与 Questionable 不兼容。</Value>
-    <Value lang="zh-tw">BossMod 分支版本（如 Reborn）與 Questionable 不相容。</Value>
-    <Value lang="ko">BossMod 포크 (예: Reborn)는 Questionable과 호환되지 않습니다.</Value>
   </Entry>
   <Entry>
     <!-- DEPRECATED -->
