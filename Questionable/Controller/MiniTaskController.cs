@@ -2,6 +2,7 @@
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
 using Lumina.Excel.Sheets;
+using Questionable.Controller.Steps.Common;
 using Questionable.Controller.Steps.Interactions;
 using Questionable.Controller.Steps.Shared;
 using Questionable.Model.Questing;
@@ -190,6 +191,11 @@ internal abstract class MiniTaskController<T> : IDisposable
                 tasks.Add(new MountStep.UnmountTask());
 
             tasks.Add(Combat.Factory.CreateTask(elementId: null, -1, isLastStep: false, EEnemySpawnType.QuestInterruption, [], [], [], combatItemUse: null));
+            // The interruption combat task only resolves the fight when a combat module can handle it; without one
+            // (e.g. no supported rotation plugin loaded) it is skipped, and the interrupted step would be retried
+            // while still in combat - each hit interrupts it again, looping forever (move -> interact/target -> hit).
+            // Always wait until combat has ended before retrying the previous tasks.
+            tasks.Add(new WaitCondition.Task(() => !_condition[ConditionFlag.InCombat], "Wait(not in combat)"));
             tasks.Add(new WaitAtEnd.WaitDelay());
             _taskQueue.InterruptWith(tasks);
         }
