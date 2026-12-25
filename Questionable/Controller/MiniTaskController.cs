@@ -187,10 +187,10 @@ internal abstract class MiniTaskController<T> : IDisposable
     /// </summary>
     protected virtual bool IsNearCurrentDestination() => true;
 
-    public void InterruptQueueWithCombat()
+    public void InterruptQueueWithCombat(bool forceCombat = false)
     {
         _logger.LogWarning("Interrupted, attempting to resolve (if in combat)");
-        if (_condition[ConditionFlag.InCombat] && IsNearCurrentDestination())
+        if (_condition[ConditionFlag.InCombat] && (forceCombat || IsNearCurrentDestination()))
         {
             List<ITask> tasks = [];
             if (_condition[ConditionFlag.Mounted])

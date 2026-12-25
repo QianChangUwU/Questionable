@@ -40,6 +40,9 @@ internal sealed class MoveExecutor
     private Action? _startAction;
     private (MountStep.UnmountExecutor Executor, MountStep.UnmountTask Task)? _unmountBeforeMovement;
 
+    /// <summary>How many times this movement has been interrupted and restarted (still far from the destination).</summary>
+    public int RestartAttempts => _restartAttempts;
+
     public override ETaskResult Update()
     {
         if (UpdateMountState() is { } mountStateResult)
@@ -69,8 +72,9 @@ internal sealed class MoveExecutor
                 // Movement can be interrupted several times during a long run (getting hit, a cast, etc.); keep
                 // re-attempting instead of declaring the destination reached while we're still far away from it.
                 _restartAttempts++;
-                _logger.LogInformation("Looks like movement was interrupted, re-attempting to move (attempt {Attempt}/{Max})",
-                    _restartAttempts, MaxMovementRestartAttempts);
+                _logger.LogInformation("Looks like movement was interrupted, re-attempting to move (attempt {Attempt}/{Max}, at {Position}, {Distance:F1} yalms from destination)",
+                    _restartAttempts, MaxMovementRestartAttempts, _objectTable[0]!.Position,
+                    Vector3.Distance(_objectTable[0]!.Position, _destination));
                 _startAction();
                 return ETaskResult.StillRunning;
             }

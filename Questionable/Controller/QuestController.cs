@@ -414,19 +414,35 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         }
 
         // Overworld enemies do not dismount us when they hit; dismount so we can fight back (a mounted player
-        // cannot use actions). Only once we've reached the current destination and are about to interact there -
-        // while still travelling we keep riding and reach the quest target first. Special quest mounts (magitek
-        // armor) are excluded.
+        // cannot use actions). Two cases:
+        //  (a) we've reached the destination and are about to interact there;
+        //  (b) we're still travelling, but the mount keeps getting knocked off its path (monster stuns/knockbacks
+        //      cancel the navmesh plan again and again) - staying mounted means we can neither move nor fight back,
+        //      so dismount and let the combat module clear the mobs that are blocking the path.
+        // Special quest mounts (magitek armor) are excluded.
+        bool dismountToInteract = IsNearCurrentDestination() &&
+            _taskQueue.CurrentTaskExecutor?.ShouldInterruptOnDamage() == true;
+        bool dismountBecauseTravelBlocked = IsTravellingToDestination() &&
+            _taskQueue.CurrentTaskExecutor is MoveExecutor { RestartAttempts: > 0 };
         if (IsRunning &&
             _condition[ConditionFlag.Mounted] &&
             _condition[ConditionFlag.InCombat] &&
             GameFunctions.GetMountId() is not (Mount128Module.MountId or Mount147Module.MountId) &&
-            IsNearCurrentDestination() &&
-            _taskQueue.CurrentTaskExecutor?.ShouldInterruptOnDamage() == true &&
+            (dismountToInteract || dismountBecauseTravelBlocked) &&
             EzThrottler.Throttle("DismountInCombat", 1000))
         {
-            _logger.LogInformation("In combat while mounted, dismounting to fight back");
-            _gameFunctions.Unmount();
+            if (dismountBecauseTravelBlocked)
+            {
+                _logger.LogInformation(
+                    "Mounted travel keeps getting interrupted in combat, dismounting to clear the mobs blocking the path");
+                _gameFunctions.Unmount();
+                InterruptQueueWithCombat(forceCombat: true);
+            }
+            else
+            {
+                _logger.LogInformation("In combat while mounted, dismounting to fight back");
+                _gameFunctions.Unmount();
+            }
         }
 
         // Target selection belongs to QST while questing (quest objects / enemies attacking us); AE Assist's own
@@ -436,7 +452,11 @@ internal sealed class QuestController : MiniTaskController<QuestController>
         if (IsRunning || AutomationType != EAutomationType.Manual)
         {
             _aeAssistModule?.DisableTargetSelectorWhileQuesting();
-            _bossModIpc.UpdateAiForQuesting(_clientState.TerritoryType);
+            // BossMod AI is off while merely travelling in the overworld (it would walk towards mobs and its
+            // movement input makes Navex cancel our route), but as soon as QST has decided to fight (a combat task
+            // is active) turn it on so it can handle dodging; duties keep it on for the whole instance.
+            bool isFighting = _taskQueue.CurrentTaskExecutor?.CurrentTask is Combat.Task;
+            _bossModIpc.UpdateAiForQuesting(_clientState.TerritoryType, isFighting);
         }
         else
         {
@@ -446,8 +466,10 @@ internal sealed class QuestController : MiniTaskController<QuestController>
 
         // While still on the way to the current destination we do not clear mobs for any reason; AE Assist's
         // rotation would keep rooting us on foot (stalling the movement) and pull us into fights. Stop it until
-        // we've arrived, then it is resumed and combat can be resolved at the destination.
-        if (IsRunning && _condition[ConditionFlag.InCombat] && IsTravellingToDestination())
+        // we've arrived, then it is resumed and combat can be resolved at the destination. While mounted AE cannot
+        // use actions at all, so leave the rotation running and keep riding instead of stopping it.
+        if (IsRunning && _condition[ConditionFlag.InCombat] && IsTravellingToDestination() &&
+            !_condition[ConditionFlag.Mounted])
             _aeAssistModule?.SuppressWhileTravelling();
         else
             _aeAssistModule?.ResumeAfterTravelling();

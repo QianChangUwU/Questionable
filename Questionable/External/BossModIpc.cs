@@ -86,7 +86,7 @@ internal sealed class BossModIpc
     public void SetActivePreset(EPreset preset)
     {
         PresetDefinition definition = AddPreset(preset);
-        commandManager.ProcessCommand("/vbmai off");
+        ProcessBossModCommand("/vbmai off", "/bmrai off");
         _setPreset.InvokeFunc(definition.Name);
     }
 
@@ -133,7 +133,7 @@ internal sealed class BossModIpc
 
     public void Cleanup()
     {
-        commandManager.ProcessCommand("/vbmai off");
+        ProcessBossModCommand("/vbmai off", "/bmrai off");
         ReleaseSoloDutyZone();
         ClearActivePresets();
     }
@@ -143,18 +143,21 @@ internal sealed class BossModIpc
     ///     walk towards them instead of following the quest path). Inside a duty instance the AI is enabled again
     ///     as its mechanic dodging is needed there.
     /// </summary>
-    public void UpdateAiForQuesting(uint territoryId)
+    public void UpdateAiForQuesting(uint territoryId, bool isFighting = false)
     {
         if (!IsSupported())
             return;
 
-        if (territoryData.IsDutyInstance(territoryId))
+        bool inDuty = territoryData.IsDutyInstance(territoryId);
+        if (inDuty || isFighting)
         {
-            if (_aiToggledByQuesting != false)
+            if (_aiToggledByQuesting == true)
                 return;
 
-            logger.LogInformation("Questing inside a duty instance, enabling BossMod AI");
-            commandManager.ProcessCommand("/vbmai on");
+            logger.LogInformation(isFighting && !inDuty
+                ? "Quest combat started, enabling BossMod AI for dodging"
+                : "Questing inside a duty instance, enabling BossMod AI");
+            ProcessBossModCommand("/vbmai on", "/bmrai on");
             _aiToggledByQuesting = true;
         }
         else
@@ -163,7 +166,7 @@ internal sealed class BossModIpc
                 return;
 
             logger.LogInformation("Questing outside of duties, disabling BossMod AI");
-            commandManager.ProcessCommand("/vbmai off");
+            ProcessBossModCommand("/vbmai off", "/bmrai off");
             _aiToggledByQuesting = false;
         }
     }
@@ -174,17 +177,27 @@ internal sealed class BossModIpc
             return;
 
         logger.LogInformation("Restoring BossMod AI after questing");
-        commandManager.ProcessCommand("/vbmai on");
+        ProcessBossModCommand("/vbmai on", "/bmrai on");
         _aiToggledByQuesting = null;
     }
 
-    public void ClearObstacleMaps() => commandManager.ProcessCommand("/vbm clear-maps");
+    /// <summary>
+    ///     BossMod (original) uses <c>/vbmai</c>; BossModReborn renamed its commands to <c>/bmrai</c> (and
+    ///     <c>/bmr</c>). Sending the wrong one is silently ignored, so the AI would stay on and keep moving the
+    ///     player towards enemies while QST is trying to pathfind - Navex then treats that movement as manual user
+    ///     input and cancels the quest route.
+    /// </summary>
+    private void ProcessBossModCommand(string command, string rebornCommand) =>
+        commandManager.ProcessCommand(BossModRebornDetected() ? rebornCommand : command);
+
+    public void ClearObstacleMaps() => ProcessBossModCommand("/vbm clear-maps", "/bmr clear-maps");
 
     private void ConfigureZoneForQuestBattle()
     {
         if (!_soloDutyZoneConfigured)
         {
-            commandManager.ProcessCommand("/vbm cfg Autorotation ClearPresetOnCombatEnd false");
+            ProcessBossModCommand("/vbm cfg Autorotation ClearPresetOnCombatEnd false",
+                "/bmr cfg Autorotation ClearPresetOnCombatEnd false");
             _soloDutyZoneConfigured = true;
         }
 
@@ -222,9 +235,12 @@ internal sealed class BossModIpc
     }
 
     private void SetEnableQuestBattles(bool enabled) =>
-        commandManager.ProcessCommand(enabled
-            ? "/vbm cfg ZoneModuleConfig EnableQuestBattles true"
-            : "/vbm cfg ZoneModuleConfig EnableQuestBattles false");
+        ProcessBossModCommand(enabled
+                ? "/vbm cfg ZoneModuleConfig EnableQuestBattles true"
+                : "/vbm cfg ZoneModuleConfig EnableQuestBattles false",
+            enabled
+                ? "/bmr cfg ZoneModuleConfig EnableQuestBattles true"
+                : "/bmr cfg ZoneModuleConfig EnableQuestBattles false");
 
     public bool IsConfiguredToRunSoloInstance(ElementId questId, SinglePlayerDutyOptions? dutyOptions)
     {
