@@ -31,7 +31,6 @@
           "InteractionType": "Interact",
           "SkipConditions": {
             "StepIf": {
-              "CompletionQuestVariablesFlags": [],
               "NotTargetable": true
             }
           }
